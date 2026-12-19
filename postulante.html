@@ -34,36 +34,52 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { max-width: 100%; overflow-x: clip; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg); color: var(--navy);
-      overflow-x: hidden; line-height: 1.5;
+      max-width: 100%; overflow-x: clip; line-height: 1.5;
     }
 
     @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* ==================== LAYOUT DESKTOP-FIRST ==================== */
-    .app-layout { display: flex; min-height: 100vh; }
+    .app-layout { display: flex; min-height: 100vh; width: 100%; max-width: 100%; }
+
+    .sidebar-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(2px); z-index: 35; display: none;
+    }
+    .sidebar-backdrop.open { display: block; }
 
     .sidebar {
-      width: 268px; flex-shrink: 0; background: #0F172A; color: #E2E8F0;
+      width: 268px; max-width: 84vw; flex-shrink: 0; background: #0F172A; color: #E2E8F0;
       display: flex; flex-direction: column; padding: 20px 15px;
       position: fixed; inset: 0 auto 0 0; z-index: 40;
       transition: transform 0.25s ease; overflow-y: auto;
+      scrollbar-width: thin; scrollbar-color: rgba(148,163,184,0.3) transparent;
     }
+    .sidebar::-webkit-scrollbar { width: 6px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.28); border-radius: 999px; }
+
     .sidebar-brand {
       display: flex; align-items: center; gap: 12px;
       padding: 4px 10px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 12px;
     }
     .brand-icon {
-      width: 40px; height: 40px; border-radius: 12px;
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
       background: linear-gradient(135deg, var(--emerald), var(--primary));
       color: #fff; display: grid; place-items: center; font-size: 1.1rem;
-      box-shadow: 0 8px 20px rgba(16,185,129,0.28); flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(16,185,129,0.28);
     }
     .sidebar-brand strong { color: #fff; font-size: 1.02rem; display: block; line-height: 1.2; }
     .sidebar-brand span { color: #34D399; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .sidebar-close-btn {
+      display: none; margin-left: auto; width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+      border: none; background: rgba(255,255,255,0.1); color: #fff; font-size: 1rem; cursor: pointer;
+    }
 
     .nav-section-label {
       font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.08em;
@@ -76,14 +92,14 @@
       cursor: pointer; transition: all 0.18s; border: none; background: transparent;
       width: 100%; text-align: left; font-family: inherit;
     }
-    .nav-item i { width: 20px; text-align: center; font-size: 0.96rem; }
+    .nav-item i { width: 20px; text-align: center; font-size: 0.96rem; flex-shrink: 0; }
     .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
     .nav-item.active {
       background: linear-gradient(135deg, var(--primary), #10B981);
       color: #fff; font-weight: 600; box-shadow: 0 8px 20px rgba(45,91,255,0.3);
     }
     .nav-badge {
-      margin-left: auto; background: rgba(255,255,255,0.14);
+      margin-left: auto; background: rgba(255,255,255,0.14); flex-shrink: 0;
       padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
     }
 
@@ -95,33 +111,36 @@
       background: rgba(255,255,255,0.06); border-radius: 12px; padding: 11px 12px;
       margin-bottom: 8px;
     }
-    .profile-mini strong { display: block; font-size: 0.84rem; color: #fff; line-height: 1.3; }
+    .profile-mini strong { display: block; font-size: 0.84rem; color: #fff; line-height: 1.3; overflow-wrap: break-word; }
     .profile-mini span { font-size: 0.72rem; color: #94A3B8; }
 
-    .main-area { flex: 1; margin-left: 268px; display: flex; flex-direction: column; min-width: 0; }
+    .main-area { flex: 1; margin-left: 268px; display: flex; flex-direction: column; min-width: 0; width: 100%; }
     .topbar {
+      width: 100%; flex-shrink: 0;
       background: rgba(255,255,255,0.92); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border); padding: 13px 28px;
+      border-bottom: 1px solid var(--border); padding: 14px 28px;
       position: sticky; top: 0; z-index: 25;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
     .mobile-menu-btn {
-      display: none; background: var(--primary-soft); color: var(--primary);
+      display: none; background: var(--primary-soft); color: var(--primary); flex-shrink: 0;
       border: none; width: 40px; height: 40px; border-radius: 10px; font-size: 1.1rem; cursor: pointer;
     }
+    .page-title { min-width: 0; }
     .page-title h2 { font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
     .page-title p { font-size: 0.78rem; color: var(--slate); }
-    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
 
     .conn-pill {
       display: inline-flex; align-items: center; gap: 7px;
       padding: 6px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
-      background: #FEF3C7; color: #92400E;
+      background: #FEF3C7; color: #92400E; white-space: nowrap;
     }
     .conn-pill.live { background: #D1FAE5; color: #065F46; }
 
-    .content { padding: 24px 28px 48px; animation: fadeUp 0.28s ease; }
+    .content { padding: 24px 28px 48px; animation: fadeUp 0.28s ease; width: 100%; min-width: 0; }
+    .tab-panel { width: 100%; min-width: 0; }
 
     /* ==================== COMPONENTES UI ==================== */
     .btn {
@@ -148,52 +167,60 @@
       display: flex; align-items: center; justify-content: space-between; gap: 20px;
       flex-wrap: wrap; margin-bottom: 22px; box-shadow: var(--shadow-md);
     }
-    .hero-banner h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 5px; }
+    .hero-banner > div { min-width: 0; }
+    .hero-banner h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 5px; overflow-wrap: break-word; }
     .hero-banner p { font-size: 0.87rem; color: #E2E8F0; max-width: 620px; }
+    .hero-banner-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 22px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 22px; }
     .kpi-card {
       background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
-      padding: 20px 22px; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s;
+      padding: 20px 22px; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; min-width: 0;
     }
     .kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .kpi-icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 1.15rem; }
-    .kpi-val { font-size: 1.65rem; font-weight: 800; line-height: 1.15; }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .kpi-icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 1.15rem; flex-shrink: 0; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; line-height: 1.15; overflow-wrap: break-word; }
     .kpi-label { font-size: 0.81rem; color: var(--slate); font-weight: 500; margin-top: 4px; }
 
-    .panel-grid-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; margin-bottom: 22px; }
+    .panel-grid-2 { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; margin-bottom: 22px; }
     .card {
-      background: #fff; border: 1px solid var(--border);
+      background: #fff; border: 1px solid var(--border); min-width: 0;
       border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm);
     }
     .card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .card-header h3 { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .card-header h3 { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 8px; min-width: 0; }
 
     .progress-bar-wrap { background: #E2E8F0; height: 10px; border-radius: 999px; overflow: hidden; margin: 10px 0 6px; }
     .progress-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--emerald)); transition: width 0.4s ease; }
 
     .toolbar { display: flex; gap: 11px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
     .input, .select, .textarea {
+      width: 100%; max-width: 100%; min-width: 0;
       font-family: inherit; font-size: 0.87rem; padding: 10px 13px;
       border-radius: 11px; border: 1.5px solid var(--border);
       background: #fff; color: var(--navy); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
     }
+    .toolbar .select { width: auto; }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(45,91,255,0.12); }
-    .search-box { flex: 1; min-width: 220px; position: relative; }
+    .search-box { flex: 1; min-width: 200px; position: relative; }
     .search-box input { width: 100%; padding-left: 38px; }
     .search-box i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); }
 
-    .vac-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+    .vac-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 18px; }
     .vac-card {
       background: #fff; border: 1.5px solid var(--border); border-radius: 18px;
-      padding: 20px; display: flex; flex-direction: column; gap: 11px;
+      padding: 20px; display: flex; flex-direction: column; gap: 11px; min-width: 0;
       transition: all 0.22s ease; box-shadow: var(--shadow-sm);
     }
     .vac-card:hover { transform: translateY(-4px); border-color: #BFDBFE; box-shadow: var(--shadow-md); }
-    .vac-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid #F1F5F9; margin-top: auto; }
+    .vac-card h4 { overflow-wrap: break-word; }
+    .vac-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding-top: 12px; border-top: 1px solid #F1F5F9; margin-top: auto;
+    }
 
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th {
       text-align: left; padding: 11px 12px; font-size: 0.72rem;
@@ -204,7 +231,7 @@
     tr:hover td { background: #FAFBFD; }
 
     .pill {
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
       padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap;
     }
     .pill-blue { background: #EEF2FF; color: #2D5BFF; }
@@ -215,79 +242,153 @@
 
     .contract-card {
       border: 1.5px solid #BFDBFE; background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFF 100%);
-      border-radius: 20px; padding: 22px; margin-bottom: 16px;
+      border-radius: 20px; padding: 22px; margin-bottom: 16px; min-width: 0;
     }
-    .contract-meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 16px 0; }
-    .c-meta { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .contract-meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+    .c-meta { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; min-width: 0; }
     .c-meta span { display: block; font-size: 0.73rem; color: var(--slate); font-weight: 600; }
-    .c-meta strong { font-size: 0.94rem; color: var(--navy); }
+    .c-meta strong { font-size: 0.94rem; color: var(--navy); overflow-wrap: break-word; }
 
-    .eval-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
-    .eval-card { border: 1px solid var(--border); border-radius: 16px; padding: 18px; background: #fff; }
+    .eval-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+    .eval-card { border: 1px solid var(--border); border-radius: 16px; padding: 18px; background: #fff; min-width: 0; }
     .score-bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 0.78rem; }
-    .score-bar-row span:first-child { width: 160px; color: var(--slate); }
-    .score-track { flex: 1; height: 7px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
+    .score-bar-row span:first-child { width: 160px; flex-shrink: 0; color: var(--slate); }
+    .score-bar-row strong { flex-shrink: 0; min-width: 24px; text-align: right; }
+    .score-track { flex: 1; min-width: 48px; height: 7px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
     .score-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--emerald)); }
 
     .ai-output {
       background: linear-gradient(135deg, #F8FAFF 0%, #EEF2FF 100%);
       border: 1.5px solid #C7D2FE; border-radius: 16px;
-      padding: 20px; margin-top: 16px; white-space: pre-wrap;
-      font-size: 0.9rem; line-height: 1.7; color: var(--navy);
+      padding: 18px; margin-top: 16px; white-space: pre-wrap; overflow-wrap: break-word;
+      font-size: 0.89rem; line-height: 1.7; color: var(--navy);
     }
 
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .form-group.full { grid-column: 1 / -1; }
     .form-group label { font-size: 0.79rem; font-weight: 700; color: var(--slate); }
 
     .cv-drop {
-      border: 2px dashed #CBD5E1; border-radius: 16px; padding: 18px;
+      border: 2px dashed #CBD5E1; border-radius: 16px; padding: 16px;
       background: #F8FAFC; display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; flex-wrap: wrap;
+      gap: 14px; flex-wrap: wrap; min-width: 0;
     }
+    .cv-drop > div { min-width: 0; flex: 1 1 220px; }
+    .cv-drop input[type="file"] { flex: 1 1 220px; max-width: 100%; }
 
-    /* ==================== MODALES ==================== */
+    /* ==================== MODALES RESPONSIVE ==================== */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(4px);
-      z-index: 120; display: none; align-items: center; justify-content: center; padding: 20px;
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      background: rgba(15,23,42,0.55); backdrop-filter: blur(4px);
+      z-index: 120; display: none; align-items: center; justify-content: center;
+      padding: 16px; overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
+      background: #fff; width: 100%; max-width: 680px; max-height: calc(100dvh - 32px);
+      overflow-y: auto; overflow-x: hidden;
       border-radius: 22px; padding: 24px 26px; box-shadow: var(--shadow-lg); animation: fadeUp 0.22s ease;
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
-    .modal-close { width: 34px; height: 34px; border-radius: 10px; border: none; background: #F1F5F9; cursor: pointer; font-size: 1rem; color: var(--slate); }
-    .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+    .modal-head h3 { font-size: 1.06rem; font-weight: 800; min-width: 0; }
+    .modal-close { width: 34px; height: 34px; border-radius: 10px; border: none; flex-shrink: 0; background: #F1F5F9; cursor: pointer; font-size: 1rem; color: var(--slate); }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
 
     #loader {
       position: fixed; inset: 0; background: rgba(15,23,42,0.42); backdrop-filter: blur(3px);
-      z-index: 250; display: none; align-items: center; justify-content: center;
+      z-index: 250; display: none; align-items: center; justify-content: center; padding: 16px;
     }
-    .loader-box { background: #fff; padding: 22px 30px; border-radius: 18px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-lg); font-weight: 700; }
-    .spinner { width: 24px; height: 24px; border: 3px solid #E2E8F0; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.75s linear infinite; }
+    .loader-box {
+      background: #fff; padding: 18px 22px; border-radius: 18px;
+      max-width: calc(100vw - 32px);
+      display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-lg); font-weight: 700;
+    }
+    .loader-box span { font-size: 0.88rem; line-height: 1.35; overflow-wrap: break-word; }
+    .spinner { width: 24px; height: 24px; flex-shrink: 0; border: 3px solid #E2E8F0; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.75s linear infinite; }
+
     #toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 300;
-      background: var(--navy); color: #fff; padding: 13px 20px;
+      max-width: min(420px, calc(100vw - 24px));
+      background: var(--navy); color: #fff; padding: 13px 18px;
       border-radius: 14px; font-size: 0.86rem; font-weight: 600;
       box-shadow: var(--shadow-lg); display: none; align-items: center; gap: 10px;
     }
 
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
     @media (max-width: 1180px) {
-      .kpi-grid, .contract-meta-grid { grid-template-columns: repeat(2, 1fr); }
-      .panel-grid-2 { grid-template-columns: 1fr; }
+      .kpi-grid, .contract-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel-grid-2 { grid-template-columns: minmax(0, 1fr); }
     }
+
     @media (max-width: 960px) {
       .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
+      .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+      .sidebar-close-btn { display: grid; place-items: center; }
       .main-area { margin-left: 0; }
       .mobile-menu-btn { display: grid; place-items: center; }
-      .form-grid, .kpi-grid, .contract-meta-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 12px 16px; }
+      .content { padding: 16px 14px 36px; }
+      .card { padding: 16px; border-radius: 16px; }
+      .form-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .topbar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .topbar-left { gap: 11px; }
+      .page-title h2 { font-size: 1.06rem; }
+      .page-title p { font-size: 0.74rem; line-height: 1.3; }
+      .topbar-right { justify-content: flex-start; gap: 7px; }
+      .topbar-right .conn-pill { font-size: 0.72rem; padding: 5px 10px; }
+
+      .hero-banner { padding: 18px; border-radius: 18px; gap: 14px; }
+      .hero-banner h3 { font-size: 1.15rem; }
+      .hero-banner-actions { width: 100%; }
+      .hero-banner-actions .btn { flex: 1 1 140px; white-space: normal; }
+
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-card { padding: 14px; border-radius: 16px; }
+      .kpi-icon { width: 36px; height: 36px; border-radius: 10px; font-size: 0.98rem; }
+      .kpi-val { font-size: 1.32rem; }
+      .kpi-label { font-size: 0.74rem; }
+
+      .card-header { gap: 10px; }
+      .card-header > .btn { width: 100%; white-space: normal; }
+
+      .toolbar { gap: 8px; }
+      .search-box { min-width: 0; width: 100%; }
+      .toolbar .select { width: 100%; }
+
+      .vac-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .vac-card { padding: 16px; }
+
+      .contract-card { padding: 16px; border-radius: 16px; }
+      .contract-card .btn { width: 100%; white-space: normal; }
+      .contract-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+      .eval-grid { grid-template-columns: minmax(0, 1fr); }
+      .eval-card { padding: 14px; }
+      .eval-card .pill { white-space: normal; line-height: 1.25; }
+      .score-bar-row { flex-wrap: wrap; gap: 3px 8px; margin: 8px 0; }
+      .score-bar-row span:first-child { width: auto; flex: 1 1 100%; font-size: 0.76rem; }
+
+      .input, .select, .textarea { font-size: 16px; }
+      .modal-backdrop { padding: 12px; align-items: flex-start; }
+      .modal { padding: 18px 16px; border-radius: 18px; max-height: calc(100dvh - 24px); margin: auto 0; }
+      .modal-foot { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+      .modal-foot .btn { width: 100%; white-space: normal; text-align: center; }
+
+      #toast { left: 12px; right: 12px; bottom: 14px; max-width: none; justify-content: center; }
+    }
+
+    @media (max-width: 400px) {
+      .kpi-grid, .contract-meta-grid { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
 <body>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
 
   <div class="app-layout">
     <!-- ==================== SIDEBAR POSTULANTE ==================== -->
@@ -298,6 +399,7 @@
           <strong>Siancas Talento</strong>
           <span>Portal Postulante</span>
         </div>
+        <button class="sidebar-close-btn" onclick="closeSidebar()" aria-label="Cerrar menú"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <div class="nav-section-label">Mi Carrera</div>
@@ -347,7 +449,7 @@
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="mobile-menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+          <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
           <div class="page-title">
             <h2 id="topbarTitle">Mi Panel Laboral</h2>
             <p id="topbarSubtitle">Gestioná tu CV, aplicá a oportunidades y realizá tu evaluación mensual</p>
@@ -370,7 +472,7 @@
               <h3 id="welcomeTitle">¡Hola!</h3>
               <p id="welcomeSub">Mantené tu CV actualizado con tus certificaciones y disponibilidad de roster para que las empresas mineras y del Parque Industrial te encuentren rápido.</p>
             </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;" id="heroQuickActions">
+            <div class="hero-banner-actions" id="heroQuickActions">
               <button class="btn" style="background:#fff; color:var(--primary);" onclick="switchTab('vacantes')">
                 <i class="fa-solid fa-magnifying-glass"></i> Ver Vacantes
               </button>
@@ -416,7 +518,6 @@
           </div>
 
           <div class="panel-grid-2">
-            <!-- Estado de perfil y completitud -->
             <div class="card">
               <div class="card-header">
                 <h3><i class="fa-solid fa-chart-simple" style="color:var(--primary)"></i> Completitud de tu Perfil Técnico</h3>
@@ -430,7 +531,6 @@
               </div>
             </div>
 
-            <!-- Estado de contratación / próxima evaluación -->
             <div class="card">
               <div class="card-header">
                 <h3><i class="fa-solid fa-bell" style="color:var(--emerald)"></i> Seguimiento Mensual</h3>
@@ -475,7 +575,7 @@
                       <div id="currentCvInfo" style="font-size:0.84rem; font-weight:700; color:var(--navy);">Sin archivo PDF adjunto aún</div>
                       <div style="font-size:0.76rem; color:var(--slate);">Seleccioná un nuevo archivo PDF o Word para subir o actualizar tu CV.</div>
                     </div>
-                    <input class="input" type="file" id="pf_CVFile" accept=".pdf,.doc,.docx" style="max-width:290px;">
+                    <input class="input" type="file" id="pf_CVFile" accept=".pdf,.doc,.docx">
                   </div>
                 </div>
               </div>
@@ -497,7 +597,7 @@
             <div class="toolbar">
               <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input class="input" id="searchVac" placeholder="Buscar por puesto, empresa, certificaciones o roster (ej: 14x14)..." oninput="renderVacantes()">
+                <input class="input" id="searchVac" placeholder="Buscar por puesto, empresa, certificaciones o roster (14x14)..." oninput="renderVacantes()">
               </div>
               <select class="select" id="filterVacRubro" onchange="renderVacantes()">
                 <option value="">Todos los rubros</option>
@@ -650,6 +750,7 @@
       EMPRESA_A_CONTRATADO: ['Puntualidad y Asistencia', 'Seguridad e Higiene (HSE)', 'Desempeño Técnico', 'Actitud y Equipo'],
       CONTRATADO_A_EMPRESA: ['Pago Salarial en Término', 'Seguridad y Provisión EPP', 'Clima Laboral y Trato', 'Horarios, Vianda y Transp.']
     };
+    const MESES_CORTOS = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 
     const state = {
       apiUrl: localStorage.getItem('siancas_api_url') || DEFAULT_APPS_SCRIPT_URL,
@@ -659,16 +760,16 @@
 
     function getDemoPostulanteData(posId) {
       const vacantes = [
-        { ID: 'VAC-DEMO1', EmpresaID: 'EMP-DEMO1', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', TituloPuesto: 'Técnico Electricista de Planta', Rubro: 'Mantenimiento', RosterTurno: '14x14', RequisitosTecnicos: 'Experiencia en tableros MT/BT y mantenimiento preventivo PLC.', CertificacionesExcluyentes: 'Bloqueo LOTO, Riesgo Eléctrico, Carnet B1', LocalidadPreferida: 'General Güemes / Campo Santo / El Bordo', CantidadCupos: 3, Estado: 'Abierta' },
-        { ID: 'VAC-DEMO2', EmpresaID: 'EMP-DEMO2', EmpresaNombre: 'Metalmecánica del Valle S.R.L.', TituloPuesto: 'Técnico en Higiene y Seguridad (HSE)', Rubro: 'Higiene y Seguridad', RosterTurno: 'Lunes a Viernes', RequisitosTecnicos: 'Control de contratistas, entrega de EPP y capacitaciones en planta.', CertificacionesExcluyentes: 'Matrícula HSE vigente Salta', LocalidadPreferida: 'General Güemes', CantidadCupos: 2, Estado: 'Abierta' }
+        { ID: 'VAC-001', EmpresaID: 'EMP-001', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', TituloPuesto: 'Operador de Planta de Salmuera', Rubro: 'Minería', RosterTurno: '14x14', RequisitosTecnicos: 'Experiencia en bombeo, filtros prensa y monitoreo de procesos continuos.', CertificacionesExcluyentes: 'Espacios Confinados, Manejo Defensivo 4x4', LocalidadPreferida: 'General Güemes / Campo Santo', CantidadCupos: 3, Estado: 'Abierta' },
+        { ID: 'VAC-003', EmpresaID: 'EMP-002', EmpresaNombre: 'Metalmecánica del Valle S.R.L.', TituloPuesto: 'Técnico en Higiene y Seguridad (HSE)', Rubro: 'Higiene y Seguridad', RosterTurno: 'Lunes a Viernes', RequisitosTecnicos: 'Control de talleres metalúrgicos, entrega de EPP y capacitaciones.', CertificacionesExcluyentes: 'Matrícula HSE vigente Salta', LocalidadPreferida: 'General Güemes', CantidadCupos: 1, Estado: 'Abierta' }
       ];
 
-      if (posId === 'POS-DEMO2') {
+      if (posId === 'POS-DEMO2' || posId === 'POS-007') {
         return {
-          perfil: { ID: 'POS-DEMO2', NombreCompleto: 'Carla Belén Serrano', DNI: '39712884', Telefono: '3875987654', Email: 'carla@mail.com', Localidad: 'Campo Santo', Rubro: 'Higiene y Seguridad', PuestoOficio: 'Técnica en Seguridad e Higiene (HSE)', ExperienciaAnios: 4, NivelEstudios: 'Terciario Completo', Certificaciones: 'Matrícula HSE Salta, ISO 45001, Primeros Auxilios en Altura', DisponibilidadRoster: '7x7', LicenciaConducir: 'B1', ResumenPerfil: 'Supervisión de contratistas en obra civil y parque industrial.', CV_URL: '', Estado: 'Disponible', CalificacionPromedio: 4.9 },
+          perfil: { ID: 'POS-007', NombreCompleto: 'Carla Belén Serrano', DNI: '39712884', Telefono: '3875987654', Email: 'carla@mail.com', Localidad: 'Campo Santo', Rubro: 'Higiene y Seguridad', PuestoOficio: 'Técnica en Seguridad e Higiene (HSE)', ExperienciaAnios: 4, NivelEstudios: 'Terciario Completo', Certificaciones: 'Matrícula HSE Salta, ISO 45001, Primeros Auxilios en Altura', DisponibilidadRoster: '7x7', LicenciaConducir: 'B1', ResumenPerfil: 'Supervisión de contratistas en obra civil y parque industrial.', CV_URL: '', Estado: 'En Proceso', CalificacionPromedio: 4.9 },
           vacantes,
           postulaciones: [
-            { ID: 'PST-DEMO1', VacanteID: 'VAC-DEMO2', VacanteTitulo: 'Técnico en Higiene y Seguridad (HSE)', EmpresaID: 'EMP-DEMO2', EmpresaNombre: 'Metalmecánica del Valle S.R.L.', PostulanteID: 'POS-DEMO2', PostulanteNombre: 'Carla Belén Serrano', Estado: 'Preseleccionado', MensajePostulante: 'Cuento con matrícula vigente y disponibilidad inmediata.', FechaPostulacion: '2026-12-18' }
+            { ID: 'PST-001', VacanteID: 'VAC-003', VacanteTitulo: 'Técnico en Higiene y Seguridad (HSE)', EmpresaID: 'EMP-002', EmpresaNombre: 'Metalmecánica del Valle S.R.L.', PostulanteID: 'POS-007', PostulanteNombre: 'Carla Belén Serrano', Estado: 'Preseleccionado', MensajePostulante: 'Cuento con matrícula vigente y disponibilidad inmediata.', FechaPostulacion: '2026-10-22' }
           ],
           contratos: [],
           evaluaciones: []
@@ -676,15 +777,15 @@
       }
 
       return {
-        perfil: { ID: 'POS-DEMO1', NombreCompleto: 'Lucas Ezequiel Maidana', DNI: '38451209', Telefono: '3875123456', Email: 'lucas@mail.com', Localidad: 'General Güemes', Rubro: 'Minería', PuestoOficio: 'Operador de Autoelevador y Logística', ExperienciaAnios: 5, NivelEstudios: 'Técnico Electromecánico', Certificaciones: 'Autoelevador, Manejo Defensivo 4x4, Trabajo en Altura', DisponibilidadRoster: '14x14', LicenciaConducir: 'C1 / E2', ResumenPerfil: 'Experiencia en depósitos mineros, control de stock y carga pesada.', CV_URL: '', Estado: 'Contratado', CalificacionPromedio: 4.75 },
+        perfil: { ID: 'POS-001', NombreCompleto: 'Lucas Ezequiel Maidana', DNI: '38451209', Telefono: '3875123456', Email: 'lucas@mail.com', Localidad: 'General Güemes', Rubro: 'Minería', PuestoOficio: 'Operador de Autoelevador y Logística', ExperienciaAnios: 5, NivelEstudios: 'Técnico Electromecánico', Certificaciones: 'Autoelevador, Manejo Defensivo 4x4, Trabajo en Altura', DisponibilidadRoster: '14x14', LicenciaConducir: 'C1 / E2', ResumenPerfil: 'Experiencia en depósitos mineros, control de stock y carga pesada.', CV_URL: '', Estado: 'Contratado', CalificacionPromedio: 4.75 },
         vacantes,
         postulaciones: [],
         contratos: [
-          { ID: 'CTR-DEMO1', PostulanteID: 'POS-DEMO1', PostulanteNombre: 'Lucas Ezequiel Maidana', EmpresaID: 'EMP-DEMO1', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', Puesto: 'Operador Logístico de Base', TipoContrato: 'Tiempo Indeterminado', RosterTurno: '14x14', SalarioRef: '$1.850.000', FechaInicio: '2026-09-01', Estado: 'Activo', MesActualSeguimiento: 3, ProximaEvaluacion: '2026-12-31', RiesgoIA: 'Bajo', Notas: 'Seguimiento activo desde Fundación Siancas.' }
+          { ID: 'CTR-001', PostulanteID: 'POS-001', PostulanteNombre: 'Lucas Ezequiel Maidana', EmpresaID: 'EMP-001', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', Puesto: 'Operador Logístico de Base', TipoContrato: 'Tiempo Indeterminado', RosterTurno: '14x14', SalarioRef: '$1.950.000', FechaInicio: '2025-01-06', Estado: 'Activo', MesActualSeguimiento: 12, ProximaEvaluacion: '2027-01-05', RiesgoIA: 'Bajo', Notas: 'Seguimiento activo desde Fundación Siancas.' }
         ],
         evaluaciones: [
-          { ID: 'EVA-1', ContratoID: 'CTR-DEMO1', PostulanteNombre: 'Lucas Ezequiel Maidana', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', MesNumero: 1, Periodo: '2026-10', TipoEvaluador: 'EMPRESA_A_CONTRATADO', Puntaje1: 5, Puntaje2: 5, Puntaje3: 4, Puntaje4: 5, PuntajeGeneral: 4.75, Comentarios: 'Muy responsable con protocolos HSE y puntualidad.', Recomendacion: 'Continuar' },
-          { ID: 'EVA-2', ContratoID: 'CTR-DEMO1', PostulanteNombre: 'Lucas Ezequiel Maidana', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', MesNumero: 1, Periodo: '2026-10', TipoEvaluador: 'CONTRATADO_A_EMPRESA', Puntaje1: 5, Puntaje2: 5, Puntaje3: 4.5, Puntaje4: 4.5, PuntajeGeneral: 4.75, Comentarios: 'Sueldo en término y EPP completos desde el día 1.', Recomendacion: 'Muy Satisfecho' }
+          { ID: 'EVA-1', ContratoID: 'CTR-001', PostulanteNombre: 'Lucas Ezequiel Maidana', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', MesNumero: 1, Periodo: '2025-01', TipoEvaluador: 'EMPRESA_A_CONTRATADO', Puntaje1: 5, Puntaje2: 5, Puntaje3: 4, Puntaje4: 5, PuntajeGeneral: 4.75, Comentarios: 'Muy responsable con protocolos HSE y puntualidad.', Recomendacion: 'Continuar' },
+          { ID: 'EVA-2', ContratoID: 'CTR-001', PostulanteNombre: 'Lucas Ezequiel Maidana', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', MesNumero: 1, Periodo: '2025-01', TipoEvaluador: 'CONTRATADO_A_EMPRESA', Puntaje1: 5, Puntaje2: 5, Puntaje3: 4.5, Puntaje4: 4.5, PuntajeGeneral: 4.75, Comentarios: 'Sueldo en término y EPP completos desde el día 1.', Recomendacion: 'Muy Satisfecho' }
         ]
       };
     }
@@ -752,9 +853,36 @@
 
     /* ==================== UTILIDADES ==================== */
     function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+    function normalizePeriodo(val) {
+      const match = String(val || '').trim().match(/^(\d{4})-(\d{2})/);
+      return match ? (match[1] + '-' + match[2]) : '';
+    }
+    function formatPeriodoLabel(ym) {
+      const p = ym.split('-');
+      if (p.length !== 2) return ym;
+      return (MESES_CORTOS[Number(p[1]) - 1] || p[1]) + ' ' + p[0].slice(2);
+    }
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      const opening = !sb.classList.contains('open');
+      sb.classList.toggle('open', opening);
+      bd.classList.toggle('open', opening);
+      document.body.style.overflow = opening ? 'hidden' : '';
+    }
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarBackdrop').classList.remove('open');
+      document.body.style.overflow = '';
+    }
     function todayISO() { return new Date().toISOString().slice(0, 10); }
     function setLoading(on, txt = 'Procesando...') {
       document.getElementById('loaderText').textContent = txt;
@@ -787,7 +915,7 @@
       };
       document.getElementById('topbarTitle').textContent = meta[tab][0];
       document.getElementById('topbarSubtitle').textContent = meta[tab][1];
-      document.getElementById('sidebar').classList.remove('open');
+      closeSidebar();
       renderAll();
     }
 
@@ -827,7 +955,6 @@
         ? `Actualmente estás contratado como ${activeCtr.Puesto} en ${activeCtr.EmpresaNombre}. Recordá completar tu evaluación mensual 360°.`
         : `Tu perfil figura como ${p.Estado || 'Disponible'}. Explorá las ${vacantes.length} vacantes abiertas o mejorá tu perfil con el Coach IA.`;
 
-      // Botón rápido contextual en Hero
       const qa = document.getElementById('heroQuickActions');
       qa.innerHTML = activeCtr
         ? `<button class="btn" style="background:#fff; color:#059669;" onclick="openEvalModal('${esc(activeCtr.ID)}')"><i class="fa-solid fa-star"></i> Evaluar a mi Empresa</button>
@@ -843,7 +970,6 @@
       document.getElementById('kpiMesSeg').textContent = activeCtr ? 'Mes ' + (activeCtr.MesActualSeguimiento || 1) : 'Sin contrato';
       document.getElementById('kpiMiRating').textContent = Number(p.CalificacionPromedio) > 0 ? p.CalificacionPromedio + ' ★' : 'Nuevo';
 
-      // Cálculo de completitud del perfil
       const fields = ['NombreCompleto','DNI','Telefono','Localidad','PuestoOficio','Certificaciones','LicenciaConducir','ResumenPerfil','CV_URL'];
       const filled = fields.filter(f => String(p[f] || '').trim() !== '').length;
       const pct = Math.round((filled / fields.length) * 100);
@@ -853,7 +979,6 @@
         ? 'Te falta adjuntar tu CV en PDF para llegar al 100% y destacarte en el Matching IA.'
         : (pct < 100 ? 'Completá tus certificaciones y resumen para mejorar tu posición ante las empresas.' : '¡Excelente! Tu perfil técnico y tu CV están completos.');
 
-      // Caja resumen de contrato
       const box = document.getElementById('summaryContractBox');
       if (activeCtr) {
         box.innerHTML = `
@@ -864,7 +989,7 @@
             <p style="font-size:0.8rem; color:var(--slate); margin-bottom:12px;">
               Roster: <strong>${esc(activeCtr.RosterTurno)}</strong> · Próxima evaluación: <strong>${esc(activeCtr.ProximaEvaluacion || 'Pendiente')}</strong>
             </p>
-            <button class="btn btn-emerald btn-sm" onclick="openEvalModal('${esc(activeCtr.ID)}')"><i class="fa-solid fa-star"></i> Completar Evaluación Mensual</button>
+            <button class="btn btn-emerald btn-sm" style="width:100%;" onclick="openEvalModal('${esc(activeCtr.ID)}')"><i class="fa-solid fa-star"></i> Completar Evaluación Mensual</button>
           </div>`;
       } else {
         box.innerHTML = `
@@ -915,7 +1040,7 @@
                 <i class="fa-solid fa-building"></i> ${esc(v.EmpresaNombre)}
               </div>
             </div>
-            <p style="font-size:0.83rem; color:var(--slate);">
+            <p style="font-size:0.83rem; color:var(--slate); overflow-wrap:break-word;">
               ${esc(v.RequisitosTecnicos || '')}<br>
               <strong style="color:var(--navy);">Excluyentes:</strong> ${esc(v.CertificacionesExcluyentes || 'A coordinar')}
             </p>
@@ -954,7 +1079,7 @@
       el.innerHTML = list.map(c => `
         <div class="contract-card">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
-            <div>
+            <div style="min-width:0;">
               <span class="pill ${c.Estado === 'Activo' ? 'pill-green' : 'pill-amber'}" style="margin-bottom:6px;">${esc(c.Estado)}</span>
               <h3 style="font-size:1.15rem;">${esc(c.Puesto)}</h3>
               <div style="font-size:0.88rem; font-weight:700; color:var(--primary);">${esc(c.EmpresaNombre)}</div>
@@ -974,22 +1099,26 @@
     }
 
     function renderEvaluaciones() {
-      const list = state.data.evaluaciones || [];
+      const list = (state.data.evaluaciones || [])
+        .slice()
+        .sort((a, b) => normalizePeriodo(b.Periodo).localeCompare(normalizePeriodo(a.Periodo)));
+
       document.getElementById('evalCardsContainer').innerHTML = list.map(e => {
         const isMia = e.TipoEvaluador === 'CONTRATADO_A_EMPRESA';
         const lbls = LABELS_EVAL[e.TipoEvaluador] || LABELS_EVAL.CONTRATADO_A_EMPRESA;
         const sc = Number(e.PuntajeGeneral) >= 4 ? 'pill-green' : (Number(e.PuntajeGeneral) >= 3.2 ? 'pill-amber' : 'pill-red');
+        const per = normalizePeriodo(e.Periodo);
         return `
           <div class="eval-card">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
-              <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
+              <div style="min-width:0;">
                 <span class="pill ${isMia ? 'pill-green' : 'pill-blue'}" style="margin-bottom:5px;">
                   ${isMia ? 'Enviada por vos (Evaluaste a Empresa)' : 'Recibida (Empresa evaluó tu desempeño)'}
                 </span>
                 <h4 style="font-size:0.93rem;">${esc(e.EmpresaNombre)}</h4>
-                <p style="font-size:0.77rem; color:var(--slate);">Mes ${esc(e.MesNumero)} (${esc(e.Periodo || '')})</p>
+                <p style="font-size:0.77rem; color:var(--slate);">Mes ${esc(e.MesNumero)} ${per ? '(' + esc(formatPeriodoLabel(per)) + ')' : ''}</p>
               </div>
-              <span class="pill ${sc}">★ ${esc(e.PuntajeGeneral)}</span>
+              <span class="pill ${sc}" style="flex-shrink:0;">★ ${esc(e.PuntajeGeneral)}</span>
             </div>
             ${[e.Puntaje1, e.Puntaje2, e.Puntaje3, e.Puntaje4].map((v, i) => `
               <div class="score-bar-row"><span>${lbls[i]}</span><div class="score-track"><div class="score-fill" style="width:${(Number(v)/5)*100}%"></div></div><strong>${esc(v)}</strong></div>`).join('')}

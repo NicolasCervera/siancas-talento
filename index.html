@@ -33,11 +33,11 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #FFFFFF; color: var(--navy);
-      overflow-x: hidden; line-height: 1.55;
+      max-width: 100%; overflow-x: clip; line-height: 1.55;
     }
 
     /* ==================== ANIMACIONES CINÉTICAS (ESTILO HUMAND) ==================== */
@@ -70,47 +70,49 @@
     .session-banner {
       display: none;
       background: linear-gradient(90deg, #0F172A, #1E3A8A);
-      color: #fff; padding: 9px 24px; font-size: 0.82rem;
-      align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+      color: #fff; padding: 9px 18px; font-size: 0.82rem;
+      align-items: center; justify-content: center; gap: 10px 14px; flex-wrap: wrap; text-align: center;
     }
     .session-banner a {
       background: #fff; color: var(--primary); padding: 4px 12px;
-      border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 0.78rem;
+      border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;
     }
 
     .navbar-wrap {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(255, 255, 255, 0.86);
+      position: sticky; top: 0; z-index: 50; width: 100%;
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
     }
     .navbar {
-      max-width: 1280px; margin: 0 auto; padding: 15px 32px;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      max-width: 1280px; margin: 0 auto; padding: 14px 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .brand {
-      display: flex; align-items: center; gap: 12px;
-      text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.2rem;
+      display: flex; align-items: center; gap: 11px; min-width: 0;
+      text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.18rem;
     }
+    .brand-text { min-width: 0; line-height: 1.15; }
     .brand-icon {
-      width: 42px; height: 42px; border-radius: 13px;
+      width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
       background: linear-gradient(135deg, var(--primary), #5B7CFF);
       color: #fff; display: grid; place-items: center; font-size: 1.15rem;
       box-shadow: 0 8px 22px rgba(45,91,255,0.32);
     }
     .brand small {
-      display: block; font-size: 0.68rem; font-weight: 700;
-      color: var(--primary); letter-spacing: 0.05em; text-transform: uppercase;
+      display: block; font-size: 0.67rem; font-weight: 700; margin-top: 2px;
+      color: var(--primary); letter-spacing: 0.04em; text-transform: uppercase;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     .nav-links { display: flex; align-items: center; gap: 26px; }
     .nav-links a {
       text-decoration: none; color: var(--slate); font-weight: 600;
-      font-size: 0.9rem; transition: color 0.2s;
+      font-size: 0.9rem; transition: color 0.2s; white-space: nowrap;
     }
     .nav-links a:hover { color: var(--primary); }
 
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
     /* ==================== BOTONES ==================== */
     .btn {
@@ -128,7 +130,7 @@
     .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
     .btn-soft { background: var(--primary-soft); color: var(--primary); }
     .btn-soft:hover { background: #E0E7FF; }
-    .btn-icon { width: 40px; height: 40px; padding: 0; border-radius: 11px; }
+    .btn-icon { width: 40px; height: 40px; padding: 0; border-radius: 11px; flex-shrink: 0; }
     .btn-sm { padding: 7px 13px; font-size: 0.8rem; border-radius: 9px; }
 
     /* ==================== HERO DINÁMICO ==================== */
@@ -151,37 +153,38 @@
       max-width: 1280px; margin: 0 auto; padding: 48px 32px 68px;
       display: grid; grid-template-columns: 1.07fr 0.93fr; gap: 56px; align-items: center;
     }
+    .hero > div { min-width: 0; }
     .hero-pill {
-      display: inline-flex; align-items: center; gap: 9px;
+      display: inline-flex; align-items: center; gap: 9px; max-width: 100%;
       padding: 8px 16px; border-radius: 999px;
       background: #fff; border: 1px solid #DBEAFE;
       color: var(--primary); font-size: 0.82rem; font-weight: 700;
-      box-shadow: var(--shadow-sm); margin-bottom: 22px;
+      box-shadow: var(--shadow-sm); margin-bottom: 22px; line-height: 1.35;
     }
     .hero-pill .dot {
-      width: 8px; height: 8px; border-radius: 50%;
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
       background: var(--success); box-shadow: 0 0 0 4px rgba(16,185,129,0.22);
     }
     .hero h1 {
-      font-size: clamp(2.35rem, 4.1vw, 3.65rem);
-      font-weight: 800; line-height: 1.08; letter-spacing: -0.035em;
-      margin-bottom: 18px;
+      font-size: clamp(2.1rem, 4.1vw, 3.65rem);
+      font-weight: 800; line-height: 1.09; letter-spacing: -0.035em;
+      margin-bottom: 18px; overflow-wrap: break-word;
     }
     .hero h1 span {
       background: linear-gradient(90deg, var(--primary), #06B6D4);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .hero p.lead {
-      font-size: 1.07rem; color: var(--slate); max-width: 570px; margin-bottom: 28px;
+      font-size: 1.05rem; color: var(--slate); max-width: 570px; margin-bottom: 28px;
     }
 
-    /* Solo 2 tarjetas públicas: Postulante/Contratado y Empresa */
+    /* 2 tarjetas públicas: Postulante/Contratado y Empresa */
     .entry-cards {
       display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
       margin-bottom: 28px;
     }
     .entry-card {
-      background: rgba(255,255,255,0.95);
+      background: rgba(255,255,255,0.95); width: 100%; min-width: 0;
       border: 1.5px solid var(--border);
       border-radius: 18px; padding: 20px;
       cursor: pointer; text-align: left;
@@ -199,13 +202,13 @@
       box-shadow: var(--shadow-md);
     }
     .entry-card:hover::after { transform: scaleX(1); }
-    .entry-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .entry-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .entry-icon {
-      width: 44px; height: 44px; border-radius: 13px;
+      width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
       display: grid; place-items: center; font-size: 1.15rem;
     }
     .entry-card h3 { font-size: 1.02rem; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
-    .entry-card p { font-size: 0.82rem; color: var(--slate); line-height: 1.4; margin-bottom: 12px; }
+    .entry-card p { font-size: 0.82rem; color: var(--slate); line-height: 1.42; margin-bottom: 12px; }
     .entry-cta { font-size: 0.8rem; font-weight: 700; color: var(--primary); display: inline-flex; align-items: center; gap: 6px; }
 
     /* Mini KPIs en Hero */
@@ -218,7 +221,7 @@
 
     /* Composición interactiva derecha (Parallax 3D) */
     .hero-visual {
-      position: relative; height: 500px;
+      position: relative; min-height: 480px;
       display: flex; align-items: center; justify-content: center;
       perspective: 1100px;
     }
@@ -241,8 +244,9 @@
     .fc-badge { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0; }
 
     .score-bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 0.79rem; }
-    .score-bar-row span:first-child { width: 145px; color: var(--slate); }
-    .score-track { flex: 1; height: 7px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
+    .score-bar-row span:first-child { width: 130px; flex-shrink: 0; color: var(--slate); }
+    .score-bar-row strong { flex-shrink: 0; min-width: 24px; text-align: right; }
+    .score-track { flex: 1; min-width: 50px; height: 7px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
     .score-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
     .pill {
       display: inline-flex; align-items: center; gap: 5px;
@@ -256,7 +260,7 @@
     /* ==================== MARQUEE ==================== */
     .marquee-wrap {
       border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      background: #FAFBFD; padding: 16px 0; overflow: hidden; white-space: nowrap;
+      background: #FAFBFD; padding: 16px 0; overflow: hidden; white-space: nowrap; max-width: 100%;
     }
     .marquee-track { display: inline-flex; gap: 20px; animation: marquee 30s linear infinite; }
     .marquee-track:hover { animation-play-state: paused; }
@@ -277,44 +281,46 @@
       font-size: 0.76rem; font-weight: 800; text-transform: uppercase;
       letter-spacing: 0.08em; color: var(--primary); margin-bottom: 6px;
     }
-    .section-head h2 { font-size: clamp(1.7rem, 2.8vw, 2.35rem); font-weight: 800; letter-spacing: -0.025em; }
+    .section-head h2 { font-size: clamp(1.6rem, 2.8vw, 2.35rem); font-weight: 800; letter-spacing: -0.025em; }
     .section-head p { color: var(--slate); max-width: 540px; font-size: 0.96rem; margin-top: 6px; }
 
     /* Vacantes públicas */
     .vac-toolbar { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
     .input, .select, .textarea {
-      font-family: inherit; font-size: 0.88rem; padding: 11px 14px;
+      width: 100%; max-width: 100%; min-width: 0;
+      font-family: inherit; font-size: 0.9rem; padding: 11px 14px;
       border-radius: 12px; border: 1.5px solid var(--border);
       background: #fff; color: var(--navy); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
     }
     .input:focus, .select:focus, .textarea:focus {
       border-color: var(--primary); box-shadow: 0 0 0 3px rgba(45,91,255,0.12);
     }
-    .search-box { flex: 1; min-width: 240px; position: relative; }
+    .vac-toolbar .select { width: auto; min-width: 210px; }
+    .search-box { flex: 1; min-width: 220px; position: relative; }
     .search-box input { width: 100%; padding-left: 40px; }
     .search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
 
-    .vac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .vac-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .vac-card {
       background: #fff; border: 1.5px solid var(--border); border-radius: 20px;
-      padding: 22px; display: flex; flex-direction: column; gap: 12px;
+      padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
       transition: all 0.25s ease; box-shadow: var(--shadow-sm);
     }
     .vac-card:hover { transform: translateY(-5px); border-color: #BFDBFE; box-shadow: var(--shadow-md); }
-    .vac-card h3 { font-size: 1.08rem; font-weight: 800; color: var(--navy); }
+    .vac-card h3 { font-size: 1.06rem; font-weight: 800; color: var(--navy); overflow-wrap: break-word; }
     .vac-meta { display: flex; gap: 8px; flex-wrap: wrap; }
-    .vac-desc { font-size: 0.84rem; color: var(--slate); flex: 1; }
+    .vac-desc { font-size: 0.84rem; color: var(--slate); flex: 1; overflow-wrap: break-word; }
     .vac-foot {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       padding-top: 14px; border-top: 1px solid #F1F5F9; margin-top: 4px;
     }
 
     /* Pilares 360° */
     .bg-soft { background: #F6F8FC; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .pillars-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     .pillar-card {
       background: #fff; border: 1px solid var(--border); border-radius: 22px;
-      padding: 24px; box-shadow: var(--shadow-sm); transition: transform 0.25s, box-shadow 0.25s;
+      padding: 24px; box-shadow: var(--shadow-sm); transition: transform 0.25s, box-shadow 0.25s; min-width: 0;
     }
     .pillar-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: #BFDBFE; }
     .pillar-icon {
@@ -332,55 +338,55 @@
       display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center;
       position: relative; overflow: hidden; box-shadow: var(--shadow-lg);
     }
-    .cta-box h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 800; margin-bottom: 10px; line-height: 1.15; }
+    .cta-box h2 { font-size: clamp(1.5rem, 2.8vw, 2.3rem); font-weight: 800; margin-bottom: 10px; line-height: 1.15; }
     .cta-box p { color: #CBD5E1; font-size: 0.96rem; }
-    .cta-actions { display: flex; flex-direction: column; gap: 12px; }
+    .cta-actions { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .cta-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     /* Footer */
-    footer {
-      border-top: 1px solid var(--border); background: #fff;
-      padding: 28px 32px;
-    }
+    footer { border-top: 1px solid var(--border); background: #fff; padding: 28px 32px; }
     .footer-inner {
       max-width: 1280px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between;
       gap: 16px; flex-wrap: wrap; font-size: 0.84rem; color: var(--slate);
     }
-    .footer-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
     .footer-links button {
       background: none; border: none; color: var(--slate); font-family: inherit;
       font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
     .footer-links button:hover { color: var(--primary); }
 
-    /* ==================== MODALES ==================== */
+    /* ==================== MODALES RESPONSIVE ==================== */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.58);
-      backdrop-filter: blur(5px); z-index: 120;
-      display: none; align-items: center; justify-content: center; padding: 20px;
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      background: rgba(15,23,42,0.58); backdrop-filter: blur(5px);
+      z-index: 120; display: none; align-items: center; justify-content: center;
+      padding: 16px; overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
-      border-radius: 24px; padding: 26px 28px; box-shadow: var(--shadow-lg);
+      background: #fff; width: 100%; max-width: 720px; max-height: calc(100dvh - 32px);
+      overflow-y: auto; overflow-x: hidden;
+      border-radius: 24px; padding: 24px 26px; box-shadow: var(--shadow-lg);
       animation: fadeUp 0.22s ease;
     }
     .modal-sm { max-width: 460px; }
     .modal-head {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
       padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
     }
-    .modal-head h3 { font-size: 1.12rem; font-weight: 800; display: flex; align-items: center; gap: 9px; }
+    .modal-head h3 { font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 9px; min-width: 0; }
     .modal-close {
-      width: 34px; height: 34px; border-radius: 10px; border: none;
+      width: 34px; height: 34px; border-radius: 10px; border: none; flex-shrink: 0;
       background: #F1F5F9; cursor: pointer; font-size: 1rem; color: var(--slate);
     }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .form-group.full { grid-column: 1 / -1; }
     .form-group label { font-size: 0.79rem; font-weight: 700; color: var(--slate); }
     .modal-foot {
-      display: flex; justify-content: flex-end; gap: 10px;
+      display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;
       margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);
     }
 
@@ -390,41 +396,81 @@
     }
     .demo-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
     .demo-chip {
-      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
       background: #fff; font-size: 0.74rem; font-weight: 700; color: var(--navy); cursor: pointer;
     }
     .demo-chip:hover { border-color: var(--primary); color: var(--primary); }
 
     #loader {
       position: fixed; inset: 0; background: rgba(15,23,42,0.45); backdrop-filter: blur(3px);
-      z-index: 250; display: none; align-items: center; justify-content: center;
+      z-index: 250; display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .loader-box {
-      background: #fff; padding: 22px 30px; border-radius: 18px;
+      background: #fff; padding: 18px 22px; border-radius: 18px;
+      max-width: calc(100vw - 32px);
       display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-lg); font-weight: 700;
     }
-    .spinner { width: 24px; height: 24px; border: 3px solid #E2E8F0; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.75s linear infinite; }
+    .loader-box span { font-size: 0.9rem; line-height: 1.35; overflow-wrap: break-word; }
+    .spinner { width: 24px; height: 24px; flex-shrink: 0; border: 3px solid #E2E8F0; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.75s linear infinite; }
 
     #toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 300;
-      background: var(--navy); color: #fff; padding: 13px 20px;
-      border-radius: 14px; font-size: 0.87rem; font-weight: 600;
+      max-width: min(420px, calc(100vw - 24px));
+      background: var(--navy); color: #fff; padding: 13px 18px;
+      border-radius: 14px; font-size: 0.86rem; font-weight: 600;
       box-shadow: var(--shadow-lg); display: none; align-items: center; gap: 10px;
     }
 
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
     @media (max-width: 1120px) {
-      .hero { grid-template-columns: 1fr; padding-top: 28px; }
-      .hero-visual { height: 420px; }
-      .vac-grid { grid-template-columns: repeat(2, 1fr); }
-      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
-      .cta-box { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; padding-top: 28px; gap: 36px; }
+      .hero-visual { min-height: auto; padding: 12px 0; }
+      .vac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cta-box { grid-template-columns: 1fr; padding: 36px 28px; }
     }
+
     @media (max-width: 820px) {
       .nav-links { display: none; }
+      .navbar { padding: 12px 16px; gap: 10px; }
+      .hero { padding: 24px 16px 40px; }
+      .section { padding: 48px 16px; }
+      footer { padding: 24px 16px; }
       .entry-cards, .vac-grid, .pillars-grid, .form-grid { grid-template-columns: 1fr; }
       .hero-stats { grid-template-columns: repeat(2, 1fr); }
       .fc-1, .fc-2, .fc-3 { display: none; }
-      .navbar, .hero, .section { padding-left: 20px; padding-right: 20px; }
+      .search-box { min-width: 0; width: 100%; }
+      .vac-toolbar .select { width: 100%; min-width: 0; }
+    }
+
+    @media (max-width: 680px) {
+      .btn-nav-cv { display: none; }
+      .brand { font-size: 1.02rem; gap: 9px; }
+      .brand-icon { width: 38px; height: 38px; border-radius: 11px; font-size: 1rem; }
+      .brand small { font-size: 0.62rem; }
+      .nav-actions { gap: 7px; }
+      .nav-actions .btn { padding: 8px 12px; font-size: 0.81rem; }
+      .nav-actions .btn-icon { width: 36px; height: 36px; padding: 0; }
+
+      .hero-pill { font-size: 0.76rem; padding: 7px 13px; border-radius: 16px; }
+      .hero p.lead { font-size: 0.96rem; }
+      .mockup-main { padding: 18px 16px; border-radius: 20px; }
+      .score-bar-row { flex-wrap: wrap; gap: 4px 8px; }
+      .score-bar-row span:first-child { width: auto; flex: 1 1 100%; font-size: 0.76rem; }
+
+      .cta-box { padding: 26px 20px; border-radius: 20px; gap: 20px; }
+      .cta-sub-grid { grid-template-columns: 1fr; }
+      .cta-box .btn { width: 100%; white-space: normal; }
+
+      /* Modales adaptados a móvil sin desbordes ni zoom */
+      .modal-backdrop { padding: 12px; align-items: flex-start; }
+      .modal { padding: 18px 16px; border-radius: 18px; max-height: calc(100dvh - 24px); margin: auto 0; }
+      .modal-head h3 { font-size: 1rem; }
+      .input, .select, .textarea { font-size: 16px; }
+      .modal-foot { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+      .modal-foot .btn { width: 100%; white-space: normal; text-align: center; }
+
+      #toast { left: 12px; right: 12px; bottom: 14px; max-width: none; justify-content: center; }
     }
   </style>
 </head>
@@ -432,7 +478,7 @@
 
   <!-- Banner si ya tiene sesión activa -->
   <div class="session-banner" id="sessionBanner">
-    <span><i class="fa-solid fa-circle-user"></i> Tenés sesión activa como <strong id="bannerUser"></strong></span>
+    <span><i class="fa-solid fa-circle-user"></i> Sesión activa: <strong id="bannerUser"></strong></span>
     <a href="#" id="bannerGoBtn">Ir a mi portal <i class="fa-solid fa-arrow-right"></i></a>
     <button onclick="clearLocalSession()" style="background:none; border:none; color:#94A3B8; cursor:pointer; font-size:0.78rem; font-family:inherit;">Cerrar sesión</button>
   </div>
@@ -442,9 +488,9 @@
     <nav class="navbar">
       <a href="#" class="brand">
         <div class="brand-icon"><i class="fa-solid fa-helmet-safety"></i></div>
-        <div>
+        <div class="brand-text">
           Siancas Talento
-          <small>Fundación Siancas · Gral. Güemes</small>
+          <small>Fundación Siancas · Güemes</small>
         </div>
       </a>
 
@@ -461,7 +507,7 @@
         <button class="btn btn-outline" onclick="openModal('modalLogin')">
           <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
         </button>
-        <button class="btn btn-primary" onclick="openModal('modalRegPostulante')">
+        <button class="btn btn-primary btn-nav-cv" onclick="openModal('modalRegPostulante')">
           <i class="fa-solid fa-file-arrow-up"></i> Cargar CV
         </button>
       </div>
@@ -477,7 +523,7 @@
       <div>
         <div class="hero-pill">
           <span class="dot"></span>
-          Plataforma con IA · Sector Minero &amp; Parque Industrial Güemes
+          <span>Plataforma con IA · Sector Minero &amp; Parque Industrial Güemes</span>
         </div>
         <h1>
           Conectamos el talento de Güemes con la <span>minería y la industria</span>
@@ -532,27 +578,27 @@
         </div>
 
         <div class="mockup-main" id="mockupMain">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:15px;">
             <div>
               <div style="font-size:0.72rem; color:var(--primary); font-weight:700; text-transform:uppercase;">Trazabilidad Mensual · Mes 3</div>
-              <div style="font-size:1.06rem; font-weight:800;">Evaluación Bidireccional 360°</div>
+              <div style="font-size:1.04rem; font-weight:800;">Evaluación Bidireccional 360°</div>
             </div>
             <span class="pill pill-green"><i class="fa-solid fa-circle-check"></i> Retención Alta</span>
           </div>
 
           <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:11px;">
-            <div style="display:flex; justify-content:space-between; font-size:0.83rem; font-weight:700; margin-bottom:7px;">
+            <div style="display:flex; justify-content:space-between; gap:8px; font-size:0.83rem; font-weight:700; margin-bottom:7px;">
               <span><i class="fa-solid fa-building" style="color:var(--primary)"></i> Empresa → Contratado</span>
-              <span style="color:#F59E0B;">★ 4.8</span>
+              <span style="color:#F59E0B; white-space:nowrap;">★ 4.8</span>
             </div>
             <div class="score-bar-row"><span>Seguridad HSE</span><div class="score-track"><div class="score-fill" style="width:98%"></div></div><strong>5.0</strong></div>
             <div class="score-bar-row"><span>Desempeño Técnico</span><div class="score-track"><div class="score-fill" style="width:92%"></div></div><strong>4.6</strong></div>
           </div>
 
           <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:14px; padding:14px;">
-            <div style="display:flex; justify-content:space-between; font-size:0.83rem; font-weight:700; margin-bottom:7px;">
+            <div style="display:flex; justify-content:space-between; gap:8px; font-size:0.83rem; font-weight:700; margin-bottom:7px;">
               <span><i class="fa-solid fa-user-check" style="color:var(--success)"></i> Contratado → Empresa</span>
-              <span style="color:#F59E0B;">★ 4.7</span>
+              <span style="color:#F59E0B; white-space:nowrap;">★ 4.7</span>
             </div>
             <div class="score-bar-row"><span>Pago en Término</span><div class="score-track"><div class="score-fill" style="width:100%"></div></div><strong>5.0</strong></div>
             <div class="score-bar-row"><span>Provisión de EPP</span><div class="score-track"><div class="score-fill" style="width:90%"></div></div><strong>4.5</strong></div>
@@ -614,7 +660,7 @@
     <div class="vac-toolbar">
       <div class="search-box">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input class="input" id="searchVac" placeholder="Buscar por puesto, empresa, certificación o roster (ej: 14x14, HSE, soldador)..." oninput="renderVacantes()" />
+        <input class="input" id="searchVac" placeholder="Buscar por puesto, empresa, certificación o roster (14x14, HSE)..." oninput="renderVacantes()" />
       </div>
       <select class="select" id="filterRubro" onchange="renderVacantes()">
         <option value="">Todos los rubros</option>
@@ -673,7 +719,7 @@
         <button class="btn" style="background:#fff; color:var(--primary); padding:13px 20px;" onclick="openModal('modalLogin')">
           <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión con mi Cuenta
         </button>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="cta-sub-grid">
           <button class="btn" style="background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.25);" onclick="openModal('modalRegPostulante')">
             Soy Postulante
           </button>
@@ -745,7 +791,7 @@
   <div class="modal-backdrop" id="modalRegPostulante">
     <div class="modal">
       <div class="modal-head">
-        <h3><i class="fa-solid fa-user-plus" style="color:var(--primary)"></i> Registro de Postulante &amp; Carga de CV</h3>
+        <h3><i class="fa-solid fa-user-plus" style="color:var(--primary)"></i> Registro de Postulante &amp; CV</h3>
         <button class="modal-close" onclick="closeModal('modalRegPostulante')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form id="formRegPostulante" onsubmit="submitRegisterPostulante(event)">
@@ -849,9 +895,6 @@
   <div id="toast"><i class="fa-solid fa-circle-info"></i> <span id="toastMsg"></span></div>
 
   <script>
-    /* ============================================================================
-     * PEGÁ ACÁ TU URL /exec SI QUERÉS DEJARLA FIJA AL SUBIR A CLOUDFLARE
-     * ============================================================================ */
     const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwBG3Y-mB5W2M2lRNiFyw4RAmj9rvm82ZLgQPVllIKNqd-r9gGC3mK2hFInLh_ZYxLS/exec';
 
     const ROLE_REDIRECT = {
@@ -861,18 +904,17 @@
     };
 
     const DEMO_PUBLIC = {
-      stats: { talentosRegistrados: 48, empresasAdheridas: 12, contratosEnSeguimiento: 19, vacantesAbiertas: 7 },
+      stats: { talentosRegistrados: 30, empresasAdheridas: 10, contratosEnSeguimiento: 6, vacantesAbiertas: 22 },
       vacantes: [
         { ID: 'VAC-DEMO1', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', TituloPuesto: 'Técnico Electricista de Planta', Rubro: 'Mantenimiento', RosterTurno: '14x14', RequisitosTecnicos: 'Experiencia comprobable en tableros MT/BT, mantenimiento preventivo y PLC.', CertificacionesExcluyentes: 'Bloqueo LOTO, Riesgo Eléctrico, Carnet B1', LocalidadPreferida: 'General Güemes / Campo Santo / El Bordo', CantidadCupos: 3 },
         { ID: 'VAC-DEMO2', EmpresaNombre: 'Metalmecánica del Valle S.R.L.', TituloPuesto: 'Técnico en Higiene y Seguridad (HSE)', Rubro: 'Higiene y Seguridad', RosterTurno: 'Lunes a Viernes', RequisitosTecnicos: 'Control de contratistas, entrega y seguimiento de EPP y capacitaciones en planta.', CertificacionesExcluyentes: 'Matrícula HSE vigente Salta', LocalidadPreferida: 'General Güemes', CantidadCupos: 2 },
-        { ID: 'VAC-DEMO3', EmpresaNombre: 'Logística Puna Express S.A.', TituloPuesto: 'Chofer de Cargas Peligrosas / Autoelevador', Rubro: 'Logística', RosterTurno: '7x7', RequisitosTecnicos: 'Traslado de insumos mineros desde Nodo Logístico Güemes hacia campamentos.', CertificacionesExcluyentes: 'LINTI Cargas Peligrosas, Manejo Defensivo 4x4', LocalidadPreferida: 'General Güemes / Zona', CantidadCupos: 2 }
+        { ID: 'VAC-DEMO3', EmpresaNombre: 'Puna Logística & Cargas S.A.', TituloPuesto: 'Operador de Hidrogrúa y Rigger', Rubro: 'Logística', RosterTurno: '7x7', RequisitosTecnicos: 'Carga y descarga de módulos e insumos en Nodo Logístico Güemes.', CertificacionesExcluyentes: 'LINTI, Carnet E2, Certificación Hidrogrúa', LocalidadPreferida: 'General Güemes / Zona', CantidadCupos: 2 }
       ]
     };
 
     let apiUrl = localStorage.getItem('siancas_api_url') || DEFAULT_APPS_SCRIPT_URL;
     let publicVacantes = [];
 
-    /* ==================== INIT & ANIMACIONES ==================== */
     document.addEventListener('DOMContentLoaded', () => {
       checkExistingSession();
       updateConnUI();
@@ -880,10 +922,10 @@
       setupScrollReveal();
     });
 
-    // Parallax 3D suave en mockup Hero
+    // Parallax 3D suave solo en escritorio
     document.addEventListener('mousemove', (e) => {
       const box = document.getElementById('mockupMain');
-      if (!box || window.innerWidth < 900) return;
+      if (!box || window.innerWidth < 1024) return;
       const x = (window.innerWidth / 2 - e.clientX) / 48;
       const y = (window.innerHeight / 2 - e.clientY) / 48;
       box.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
@@ -892,15 +934,21 @@
     function setupScrollReveal() {
       const obs = new IntersectionObserver((entries) => {
         entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.08 });
       document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
     }
 
     function esc(s) {
       return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      document.body.style.overflow = '';
+    }
     function setLoading(on, txt = 'Procesando...') {
       document.getElementById('loaderText').textContent = txt;
       document.getElementById('loader').style.display = on ? 'flex' : 'none';
@@ -914,7 +962,6 @@
       toastT = setTimeout(() => t.style.display = 'none', 3800);
     }
 
-    /* ==================== SESIÓN & API ==================== */
     function checkExistingSession() {
       try {
         const raw = localStorage.getItem('siancas_session');
@@ -979,7 +1026,6 @@
       }
     }
 
-    /* ==================== CARGA DE DATOS PÚBLICOS ==================== */
     async function loadPublicData() {
       if (!apiUrl) {
         applyPublicData(DEMO_PUBLIC);
@@ -1037,7 +1083,6 @@
       `).join('') || `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:30px;">No se encontraron vacantes con ese filtro.</p>`;
     }
 
-    /* ==================== LOGIN INTELIGENTE ==================== */
     function fillDemoLogin(email) {
       document.getElementById('loginEmail').value = email;
       document.getElementById('loginPassword').value = '123';
@@ -1051,10 +1096,10 @@
       if (!apiUrl) {
         const demoUsers = {
           'admin@siancas.org': { id: 'USR-ADMIN1', nombre: 'Verónica Rojas (Fundación)', email: 'admin@siancas.org', rol: 'ADMIN', entidadId: '', token: 'DEMO-TOKEN-ADMIN' },
-          'rrhh@litionorte.com': { id: 'USR-EMP1', nombre: 'Ing. Marcos Salvatierra', email: 'rrhh@litionorte.com', rol: 'EMPRESA', entidadId: 'EMP-DEMO1', token: 'DEMO-TOKEN-EMP1' },
-          'talento@metalvalle.com.ar': { id: 'USR-EMP2', nombre: 'Lic. Andrea Paz', email: 'talento@metalvalle.com.ar', rol: 'EMPRESA', entidadId: 'EMP-DEMO2', token: 'DEMO-TOKEN-EMP2' },
-          'lucas@mail.com': { id: 'USR-POS1', nombre: 'Lucas Ezequiel Maidana', email: 'lucas@mail.com', rol: 'POSTULANTE', entidadId: 'POS-DEMO1', token: 'DEMO-TOKEN-POS1' },
-          'carla@mail.com': { id: 'USR-POS2', nombre: 'Carla Belén Serrano', email: 'carla@mail.com', rol: 'POSTULANTE', entidadId: 'POS-DEMO2', token: 'DEMO-TOKEN-POS2' }
+          'rrhh@litionorte.com': { id: 'USR-EMP1', nombre: 'Ing. Marcos Salvatierra', email: 'rrhh@litionorte.com', rol: 'EMPRESA', entidadId: 'EMP-001', token: 'DEMO-TOKEN-EMP1' },
+          'talento@metalvalle.com.ar': { id: 'USR-EMP2', nombre: 'Lic. Andrea Paz', email: 'talento@metalvalle.com.ar', rol: 'EMPRESA', entidadId: 'EMP-002', token: 'DEMO-TOKEN-EMP2' },
+          'lucas@mail.com': { id: 'USR-POS1', nombre: 'Lucas Ezequiel Maidana', email: 'lucas@mail.com', rol: 'POSTULANTE', entidadId: 'POS-001', token: 'DEMO-TOKEN-POS1' },
+          'carla@mail.com': { id: 'USR-POS2', nombre: 'Carla Belén Serrano', email: 'carla@mail.com', rol: 'POSTULANTE', entidadId: 'POS-007', token: 'DEMO-TOKEN-POS2' }
         };
         const u = demoUsers[email];
         if (!u || password !== '123') return toast('Credenciales demo inválidas. Usá alguno de los botones de prueba (clave: 123).');
@@ -1072,7 +1117,6 @@
       }
     }
 
-    /* ==================== REGISTRO POSTULANTE & EMPRESA ==================== */
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const r = new FileReader();
@@ -1097,7 +1141,7 @@
       }
 
       if (!apiUrl) {
-        const u = { id: 'USR-DEMO', nombre: payload.NombreCompleto, email: payload.Email, rol: 'POSTULANTE', entidadId: 'POS-DEMO2', token: 'DEMO-TOKEN-NEWPOS' };
+        const u = { id: 'USR-DEMO', nombre: payload.NombreCompleto, email: payload.Email, rol: 'POSTULANTE', entidadId: 'POS-007', token: 'DEMO-TOKEN-NEWPOS' };
         return saveSessionAndGo(u, 'postulante.html', true);
       }
 
@@ -1119,7 +1163,7 @@
         .forEach(k => payload[k] = document.getElementById('re_' + k).value.trim());
 
       if (!apiUrl) {
-        const u = { id: 'USR-EMP-DEMO', nombre: payload.ContactoNombre, email: payload.ContactoEmail, rol: 'EMPRESA', entidadId: 'EMP-DEMO1', token: 'DEMO-TOKEN-NEWEMP' };
+        const u = { id: 'USR-EMP-DEMO', nombre: payload.ContactoNombre, email: payload.ContactoEmail, rol: 'EMPRESA', entidadId: 'EMP-001', token: 'DEMO-TOKEN-NEWEMP' };
         return saveSessionAndGo(u, 'empresa.html', true);
       }
 

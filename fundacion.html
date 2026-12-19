@@ -34,20 +34,27 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { max-width: 100%; overflow-x: clip; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg); color: var(--navy);
-      overflow-x: hidden; line-height: 1.5;
+      max-width: 100%; overflow-x: clip; line-height: 1.5;
     }
 
     @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* ==================== LAYOUT DESKTOP-FIRST ==================== */
-    .app-layout { display: flex; min-height: 100vh; }
+    .app-layout { display: flex; min-height: 100vh; width: 100%; max-width: 100%; }
+
+    .sidebar-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(2px); z-index: 35; display: none;
+    }
+    .sidebar-backdrop.open { display: block; }
 
     .sidebar {
-      width: 268px; flex-shrink: 0; background: var(--navy); color: #E2E8F0;
+      width: 268px; max-width: 84vw; flex-shrink: 0; background: var(--navy); color: #E2E8F0;
       display: flex; flex-direction: column; padding: 20px 15px;
       position: fixed; inset: 0 auto 0 0; z-index: 40;
       transition: transform 0.25s ease; overflow-y: auto;
@@ -62,13 +69,17 @@
       padding: 4px 10px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 12px;
     }
     .brand-icon {
-      width: 40px; height: 40px; border-radius: 12px;
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
       background: linear-gradient(135deg, var(--primary), #5B7CFF);
       color: #fff; display: grid; place-items: center; font-size: 1.1rem;
-      box-shadow: 0 8px 20px rgba(45,91,255,0.34); flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(45,91,255,0.34);
     }
     .sidebar-brand strong { color: #fff; font-size: 1.03rem; display: block; line-height: 1.2; }
     .sidebar-brand span { color: #60A5FA; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .sidebar-close-btn {
+      display: none; margin-left: auto; width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+      border: none; background: rgba(255,255,255,0.1); color: #fff; font-size: 1rem; cursor: pointer;
+    }
 
     .nav-section-label {
       font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.08em;
@@ -81,14 +92,14 @@
       cursor: pointer; transition: all 0.18s; border: none; background: transparent;
       width: 100%; text-align: left; font-family: inherit;
     }
-    .nav-item i { width: 20px; text-align: center; font-size: 0.96rem; }
+    .nav-item i { width: 20px; text-align: center; font-size: 0.96rem; flex-shrink: 0; }
     .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
     .nav-item.active {
       background: linear-gradient(135deg, var(--primary), #436CFF);
       color: #fff; font-weight: 600; box-shadow: 0 8px 20px rgba(45,91,255,0.34);
     }
     .nav-badge {
-      margin-left: auto; background: rgba(255,255,255,0.14);
+      margin-left: auto; background: rgba(255,255,255,0.14); flex-shrink: 0;
       padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
     }
 
@@ -100,10 +111,10 @@
       background: rgba(255,255,255,0.06); border-radius: 12px; padding: 11px 12px;
       margin-bottom: 8px;
     }
-    .user-box strong { display: block; font-size: 0.84rem; color: #fff; }
-    .user-box span { font-size: 0.72rem; color: #94A3B8; }
+    .user-box strong { display: block; font-size: 0.84rem; color: #fff; overflow-wrap: break-word; }
+    .user-box span { font-size: 0.72rem; color: #94A3B8; overflow-wrap: anywhere; }
 
-    .main-area { flex: 1; margin-left: 268px; display: flex; flex-direction: column; min-width: 0; }
+    .main-area { flex: 1; margin-left: 268px; display: flex; flex-direction: column; min-width: 0; width: 100%; }
     .topbar {
       width: 100%; flex-shrink: 0;
       background: rgba(255,255,255,0.92); backdrop-filter: blur(14px);
@@ -111,11 +122,12 @@
       position: sticky; top: 0; z-index: 25;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
     .mobile-menu-btn {
-      display: none; background: var(--primary-soft); color: var(--primary);
-      border: none; width: 40px; height: 40px; border-radius: 10px; font-size: 1.1rem; cursor: pointer; flex-shrink: 0;
+      display: none; background: var(--primary-soft); color: var(--primary); flex-shrink: 0;
+      border: none; width: 40px; height: 40px; border-radius: 10px; font-size: 1.1rem; cursor: pointer;
     }
+    .page-title { min-width: 0; }
     .page-title h2 { font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
     .page-title p { font-size: 0.78rem; color: var(--slate); }
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
@@ -127,7 +139,8 @@
     }
     .conn-pill.live { background: #D1FAE5; color: #065F46; }
 
-    .content { padding: 24px 28px 48px; animation: fadeUp 0.28s ease; }
+    .content { padding: 24px 28px 48px; animation: fadeUp 0.28s ease; width: 100%; min-width: 0; }
+    .tab-panel { width: 100%; min-width: 0; }
 
     /* ==================== COMPONENTES UI ==================== */
     .btn {
@@ -150,20 +163,22 @@
     .btn-danger-soft:hover { background: #FEE2E2; }
     .btn-sm { padding: 6px 10px; font-size: 0.77rem; border-radius: 9px; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 22px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 22px; }
     .kpi-card {
       background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
-      padding: 20px 22px; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s;
+      padding: 20px 22px; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; min-width: 0;
     }
     .kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .kpi-icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 1.15rem; }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .kpi-icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 1.15rem; flex-shrink: 0; }
     .kpi-val { font-size: 1.85rem; font-weight: 800; line-height: 1.1; }
     .kpi-label { font-size: 0.81rem; color: var(--slate); font-weight: 500; margin-top: 4px; }
 
-    .panel-grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; margin-bottom: 22px; }
-    .panel-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .panel-grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 22px; }
+    .panel-grid-2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px; margin-bottom: 22px; }
+    .panel-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .panel-grid-equal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 22px; }
+
+    .chart-box { position: relative; width: 100%; height: 295px; min-width: 0; }
     .chart-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .seg-group {
       display: inline-flex; background: #F1F5F9; padding: 3px;
@@ -172,29 +187,32 @@
     .seg-btn {
       border: none; background: transparent; color: var(--slate);
       font-family: inherit; font-size: 0.76rem; font-weight: 700;
-      padding: 6px 11px; border-radius: 8px; cursor: pointer; transition: all 0.18s;
+      padding: 6px 11px; border-radius: 8px; cursor: pointer; transition: all 0.18s; white-space: nowrap;
     }
     .seg-btn.active { background: #fff; color: var(--primary); box-shadow: var(--shadow-sm); }
-    .select-sm { padding: 6px 10px; font-size: 0.77rem; border-radius: 9px; }
+    .select-sm { padding: 6px 10px; font-size: 0.77rem; border-radius: 9px; width: auto; }
+
     .card {
-      background: #fff; border: 1px solid var(--border);
+      background: #fff; border: 1px solid var(--border); min-width: 0;
       border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm);
     }
     .card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .card-header h3 { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .card-header h3 { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 8px; min-width: 0; }
 
     .toolbar { display: flex; gap: 11px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
     .input, .select, .textarea {
+      width: 100%; max-width: 100%; min-width: 0;
       font-family: inherit; font-size: 0.86rem; padding: 9px 13px;
       border-radius: 11px; border: 1.5px solid var(--border);
       background: #fff; color: var(--navy); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
     }
+    .toolbar .select { width: auto; }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(45,91,255,0.12); }
-    .search-box { flex: 1; min-width: 220px; position: relative; }
+    .search-box { flex: 1; min-width: 200px; position: relative; }
     .search-box input { width: 100%; padding-left: 38px; }
     .search-box i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); }
 
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th {
       text-align: left; padding: 11px 12px; font-size: 0.72rem;
@@ -203,10 +221,10 @@
     }
     td { padding: 13px 12px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
     tr:hover td { background: #FAFBFD; }
-    .actions-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .actions-row { display: flex; gap: 6px; flex-wrap: nowrap; }
 
     .pill {
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
       padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap;
     }
     .pill-blue { background: #EEF2FF; color: #2D5BFF; }
@@ -216,65 +234,132 @@
     .pill-slate { background: #F1F5F9; color: #475569; }
     .stars { color: #F59E0B; font-weight: 700; white-space: nowrap; }
 
-    .eval-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
-    .eval-card { border: 1px solid var(--border); border-radius: 16px; padding: 18px; background: #fff; }
+    .eval-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+    .eval-card { border: 1px solid var(--border); border-radius: 16px; padding: 18px; background: #fff; min-width: 0; }
     .score-bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 0.78rem; }
-    .score-bar-row span:first-child { width: 155px; color: var(--slate); }
-    .score-track { flex: 1; height: 7px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
+    .score-bar-row span:first-child { width: 150px; flex-shrink: 0; color: var(--slate); }
+    .score-bar-row strong { flex-shrink: 0; min-width: 24px; text-align: right; }
+    .score-track { flex: 1; min-width: 48px; height: 7px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
     .score-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
 
     .ai-output {
       background: linear-gradient(135deg, #F8FAFF 0%, #EEF2FF 100%);
       border: 1.5px solid #C7D2FE; border-radius: 16px;
-      padding: 18px; margin-top: 14px; white-space: pre-wrap;
+      padding: 16px; margin-top: 14px; white-space: pre-wrap; overflow-wrap: break-word;
       font-size: 0.87rem; line-height: 1.65; color: var(--navy); max-height: 400px; overflow-y: auto;
     }
 
-    /* ==================== MODALES ==================== */
+    .export-btn-row {
+      justify-content: space-between; padding: 12px 15px; width: 100%;
+      white-space: normal; text-align: left; gap: 12px;
+    }
+
+    /* ==================== MODALES RESPONSIVE ==================== */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(4px);
-      z-index: 120; display: none; align-items: center; justify-content: center; padding: 20px;
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      background: rgba(15,23,42,0.55); backdrop-filter: blur(4px);
+      z-index: 120; display: none; align-items: center; justify-content: center;
+      padding: 16px; overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff; width: 100%; max-width: 740px; max-height: 90vh; overflow-y: auto;
+      background: #fff; width: 100%; max-width: 740px; max-height: calc(100dvh - 32px);
+      overflow-y: auto; overflow-x: hidden;
       border-radius: 22px; padding: 24px 26px; box-shadow: var(--shadow-lg); animation: fadeUp 0.22s ease;
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
-    .modal-close { width: 34px; height: 34px; border-radius: 10px; border: none; background: #F1F5F9; cursor: pointer; font-size: 1rem; color: var(--slate); }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+    .modal-head h3 { font-size: 1.06rem; font-weight: 800; min-width: 0; }
+    .modal-close { width: 34px; height: 34px; border-radius: 10px; border: none; flex-shrink: 0; background: #F1F5F9; cursor: pointer; font-size: 1rem; color: var(--slate); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .form-group.full { grid-column: 1 / -1; }
     .form-group label { font-size: 0.78rem; font-weight: 700; color: var(--slate); }
-    .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
 
     #loader {
       position: fixed; inset: 0; background: rgba(15,23,42,0.42); backdrop-filter: blur(3px);
-      z-index: 250; display: none; align-items: center; justify-content: center;
+      z-index: 250; display: none; align-items: center; justify-content: center; padding: 16px;
     }
-    .loader-box { background: #fff; padding: 22px 30px; border-radius: 18px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-lg); font-weight: 700; }
-    .spinner { width: 24px; height: 24px; border: 3px solid #E2E8F0; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.75s linear infinite; }
+    .loader-box {
+      background: #fff; padding: 18px 22px; border-radius: 18px;
+      max-width: calc(100vw - 32px);
+      display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-lg); font-weight: 700;
+    }
+    .loader-box span { font-size: 0.88rem; line-height: 1.35; overflow-wrap: break-word; }
+    .spinner { width: 24px; height: 24px; flex-shrink: 0; border: 3px solid #E2E8F0; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.75s linear infinite; }
+
     #toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 300;
-      background: var(--navy); color: #fff; padding: 13px 20px;
+      max-width: min(420px, calc(100vw - 24px));
+      background: var(--navy); color: #fff; padding: 13px 18px;
       border-radius: 14px; font-size: 0.86rem; font-weight: 600;
       box-shadow: var(--shadow-lg); display: none; align-items: center; gap: 10px;
     }
 
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
     @media (max-width: 1180px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .panel-grid-2, .panel-grid-3, .panel-grid-equal { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel-grid-2, .panel-grid-3, .panel-grid-equal { grid-template-columns: minmax(0, 1fr); }
     }
+
     @media (max-width: 960px) {
       .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
+      .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+      .sidebar-close-btn { display: grid; place-items: center; }
       .main-area { margin-left: 0; }
       .mobile-menu-btn { display: grid; place-items: center; }
-      .form-grid, .kpi-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 12px 16px; }
+      .content { padding: 16px 14px 36px; }
+      .card { padding: 16px; border-radius: 16px; }
+      .form-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .topbar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .topbar-left { gap: 11px; }
+      .page-title h2 { font-size: 1.06rem; }
+      .page-title p { font-size: 0.74rem; line-height: 1.3; }
+      .topbar-right { justify-content: flex-start; gap: 7px; }
+      .topbar-right .conn-pill { font-size: 0.72rem; padding: 5px 10px; }
+
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-card { padding: 14px; border-radius: 16px; }
+      .kpi-icon { width: 36px; height: 36px; border-radius: 10px; font-size: 0.98rem; }
+      .kpi-val { font-size: 1.4rem; }
+      .kpi-label { font-size: 0.74rem; }
+
+      .chart-box { height: 255px; }
+      .card-header { gap: 10px; }
+      .card-header .btn { width: 100%; white-space: normal; }
+      .chart-controls { width: 100%; justify-content: space-between; }
+
+      .toolbar { gap: 8px; }
+      .search-box { min-width: 0; width: 100%; }
+      .toolbar .select { width: 100%; }
+
+      .eval-grid { grid-template-columns: minmax(0, 1fr); }
+      .eval-card { padding: 14px; }
+      .eval-card .pill { white-space: normal; line-height: 1.25; }
+      .score-bar-row { flex-wrap: wrap; gap: 3px 8px; margin: 8px 0; }
+      .score-bar-row span:first-child { width: auto; flex: 1 1 100%; font-size: 0.76rem; }
+
+      .modal-backdrop { padding: 12px; align-items: flex-start; }
+      .modal { padding: 18px 16px; border-radius: 18px; max-height: calc(100dvh - 24px); margin: auto 0; }
+      .input, .select, .textarea { font-size: 16px; }
+      .modal-foot { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+      .modal-foot .btn { width: 100%; white-space: normal; }
+
+      #toast { left: 12px; right: 12px; bottom: 14px; max-width: none; justify-content: center; }
+    }
+
+    @media (max-width: 400px) {
+      .kpi-grid { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
 <body>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
 
   <div class="app-layout">
     <!-- ==================== SIDEBAR FUNDACIÓN ==================== -->
@@ -285,6 +370,7 @@
           <strong>Siancas Talento</strong>
           <span>Portal Fundación</span>
         </div>
+        <button class="sidebar-close-btn" onclick="closeSidebar()" aria-label="Cerrar menú"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <div class="nav-section-label">Gestión Operativa</div>
@@ -345,7 +431,7 @@
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="mobile-menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+          <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
           <div class="page-title">
             <h2 id="topbarTitle">Dashboard Ejecutivo 360°</h2>
             <p id="topbarSubtitle">Control central de talento, empresas, contratos y retención en Gral. Güemes</p>
@@ -354,7 +440,7 @@
         <div class="topbar-right">
           <div id="connPill" class="conn-pill"><i class="fa-solid fa-circle"></i> <span id="connText">Modo Demo</span></div>
           <button class="btn btn-soft btn-sm" onclick="openExportModal()">
-            <i class="fa-solid fa-file-export"></i> Exportar Reporte
+            <i class="fa-solid fa-file-export"></i> Exportar
           </button>
           <button class="btn btn-outline btn-sm" onclick="syncAdminData()">
             <i class="fa-solid fa-rotate"></i> Sincronizar
@@ -418,7 +504,7 @@
                   </select>
                 </div>
               </div>
-              <div style="height:295px;"><canvas id="evalChart"></canvas></div>
+              <div class="chart-box"><canvas id="evalChart"></canvas></div>
             </div>
 
             <div class="card">
@@ -436,7 +522,7 @@
                 <h3><i class="fa-solid fa-layer-group" style="color:var(--accent)"></i> Talento y Cupos por Rubro</h3>
                 <span class="pill pill-slate">Oferta vs Demanda</span>
               </div>
-              <div style="height:290px;"><canvas id="rubroTalentoChart"></canvas></div>
+              <div class="chart-box" style="height:285px;"><canvas id="rubroTalentoChart"></canvas></div>
             </div>
 
             <div class="card">
@@ -444,7 +530,7 @@
                 <h3><i class="fa-solid fa-star-half-stroke" style="color:var(--warning)"></i> Satisfacción 360° por Rubro</h3>
                 <span class="pill pill-amber">Promedio 1 a 5</span>
               </div>
-              <div style="height:290px;"><canvas id="rubroEvalChart"></canvas></div>
+              <div class="chart-box" style="height:285px;"><canvas id="rubroEvalChart"></canvas></div>
             </div>
           </div>
         </div>
@@ -585,7 +671,7 @@
           <div class="card">
             <div class="card-header">
               <h3><i class="fa-solid fa-star-half-stroke" style="color:var(--primary)"></i> Evaluaciones Mensuales 360°</h3>
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <div style="display:flex; gap:10px; flex-wrap:wrap; width:auto;">
                 <button class="btn btn-primary" onclick="openEvalModal('EMPRESA_A_CONTRATADO')">
                   <i class="fa-solid fa-building-user"></i> Cargar: Empresa → Contratado
                 </button>
@@ -894,7 +980,7 @@
           </select>
         </div>
         <div class="form-group full" style="flex-direction:row; align-items:center; gap:8px;">
-          <input type="checkbox" id="exp_OnlyActive" checked style="width:16px; height:16px; accent-color:var(--primary);">
+          <input type="checkbox" id="exp_OnlyActive" checked style="width:16px; height:16px; flex-shrink:0; accent-color:var(--primary);">
           <label for="exp_OnlyActive" style="margin:0; cursor:pointer; font-weight:600; color:var(--navy);">
             Mostrar solo contratos activos y en período de prueba
           </label>
@@ -902,19 +988,19 @@
       </div>
 
       <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
-        <button type="button" class="btn btn-primary" style="justify-content:space-between; padding:13px 16px;" onclick="exportExecutivePDF()">
+        <button type="button" class="btn btn-primary export-btn-row" onclick="exportExecutivePDF()">
           <span><i class="fa-solid fa-file-pdf"></i> Reporte Ejecutivo Completo (Imprimir / Guardar PDF)</span>
-          <span style="font-size:0.75rem; opacity:0.9;">Formato A4</span>
+          <span style="font-size:0.75rem; opacity:0.9; flex-shrink:0;">A4</span>
         </button>
 
-        <button type="button" class="btn btn-outline" style="justify-content:space-between; padding:12px 16px;" onclick="exportContratosCSV()">
-          <span><i class="fa-solid fa-file-excel" style="color:#059669;"></i> Descargar Indicadores y Contratos (Excel / CSV)</span>
-          <span style="font-size:0.75rem; color:var(--slate);">.csv</span>
+        <button type="button" class="btn btn-outline export-btn-row" onclick="exportContratosCSV()">
+          <span><i class="fa-solid fa-file-excel" style="color:#059669;"></i> Indicadores y Contratos (Excel / CSV)</span>
+          <span style="font-size:0.75rem; color:var(--slate); flex-shrink:0;">.csv</span>
         </button>
 
-        <button type="button" class="btn btn-outline" style="justify-content:space-between; padding:12px 16px;" onclick="exportEvaluacionesCSV()">
-          <span><i class="fa-solid fa-table" style="color:var(--primary);"></i> Descargar Detalle de Evaluaciones 360° (Excel / CSV)</span>
-          <span style="font-size:0.75rem; color:var(--slate);">.csv</span>
+        <button type="button" class="btn btn-outline export-btn-row" onclick="exportEvaluacionesCSV()">
+          <span><i class="fa-solid fa-table" style="color:var(--primary);"></i> Detalle de Evaluaciones 360° (Excel / CSV)</span>
+          <span style="font-size:0.75rem; color:var(--slate); flex-shrink:0;">.csv</span>
         </button>
       </div>
 
@@ -1046,9 +1132,27 @@
 
     /* ==================== UTILIDADES ==================== */
     function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      const opening = !sb.classList.contains('open');
+      sb.classList.toggle('open', opening);
+      bd.classList.toggle('open', opening);
+      document.body.style.overflow = opening ? 'hidden' : '';
+    }
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarBackdrop').classList.remove('open');
+      document.body.style.overflow = '';
+    }
     function todayISO() { return new Date().toISOString().slice(0, 10); }
     function setLoading(on, txt = 'Procesando...') {
       document.getElementById('loaderText').textContent = txt;
@@ -1083,7 +1187,7 @@
       };
       document.getElementById('topbarTitle').textContent = meta[tab][0];
       document.getElementById('topbarSubtitle').textContent = meta[tab][1];
-      document.getElementById('sidebar').classList.remove('open');
+      closeSidebar();
       renderAll();
     }
 
@@ -1147,8 +1251,6 @@
       document.getElementById('kpiAvg360').textContent = avg + ' ★';
 
       const alerts = [];
-
-      // Primero contratos con Riesgo IA Alto y Medio
       const riskOrder = { Alto: 1, Medio: 2 };
       contratos
         .filter(c => c.RiesgoIA === 'Alto' || c.RiesgoIA === 'Medio')
@@ -1162,7 +1264,6 @@
           });
         });
 
-      // Luego evaluaciones bajas ordenadas de más reciente a más antigua
       evaluaciones
         .filter(e => Number(e.PuntajeGeneral) < 3.6)
         .sort((a, b) => normalizePeriodo(b.Periodo).localeCompare(normalizePeriodo(a.Periodo)))
@@ -1181,7 +1282,7 @@
       }
       document.getElementById('alertsList').innerHTML = alerts.map(a => `
         <div style="padding:13px; border:1px solid var(--border); border-radius:14px; background:#FAFBFD;">
-          <span class="pill ${a.cls}" style="margin-bottom:5px;"><i class="fa-solid ${a.icon}"></i> ${esc(a.title)}</span>
+          <span class="pill ${a.cls}" style="margin-bottom:5px; white-space:normal; line-height:1.25;"><i class="fa-solid ${a.icon}"></i> ${esc(a.title)}</span>
           <p style="font-size:0.8rem; color:var(--slate);">${esc(a.desc)}</p>
         </div>`).join('');
 
@@ -1221,34 +1322,25 @@
                 data: avgByPeriodo('EMPRESA_A_CONTRATADO'),
                 borderColor: '#2D5BFF',
                 backgroundColor: 'rgba(45, 91, 255, 0.12)',
-                borderWidth: 2.8,
-                pointRadius: 3.5,
-                pointHoverRadius: 6,
-                tension: 0.32,
-                fill: true,
-                spanGaps: true
+                borderWidth: 2.6, pointRadius: 3, pointHoverRadius: 5,
+                tension: 0.32, fill: true, spanGaps: true
               },
               {
                 label: 'Contratado → Empresa',
                 data: avgByPeriodo('CONTRATADO_A_EMPRESA'),
                 borderColor: '#06B6D4',
                 backgroundColor: 'rgba(6, 182, 212, 0.10)',
-                borderWidth: 2.8,
-                pointRadius: 3.5,
-                pointHoverRadius: 6,
-                tension: 0.32,
-                fill: true,
-                spanGaps: true
+                borderWidth: 2.6, pointRadius: 3, pointHoverRadius: 5,
+                tension: 0.32, fill: true, spanGaps: true
               }
             ]
           },
           options: {
-            responsive: true,
-            maintainAspectRatio: false,
+            responsive: true, maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
             scales: {
               y: { min: 1, max: 5, ticks: { stepSize: 1 } },
-              x: { grid: { display: false } }
+              x: { grid: { display: false }, ticks: { maxRotation: 45, autoSkip: true } }
             },
             plugins: { legend: { position: 'bottom' } }
           }
@@ -1271,8 +1363,7 @@
             ]
           },
           options: {
-            responsive: true,
-            maintainAspectRatio: false,
+            responsive: true, maintainAspectRatio: false,
             scales: { y: { beginAtZero: true, max: 5 }, x: { grid: { display: false } } },
             plugins: { legend: { position: 'bottom' } }
           }
@@ -1283,7 +1374,6 @@
     function renderRubroCharts() {
       const { postulantes = [], empresas = [], vacantes = [], evaluaciones = [] } = state.data;
 
-      // ---- GRÁFICO A: TALENTO Y CUPOS POR RUBRO ----
       const rubrosSet = new Set();
       postulantes.forEach(p => { if (p.Rubro) rubrosSet.add(p.Rubro); });
       vacantes.forEach(v => { if (v.Rubro) rubrosSet.add(v.Rubro); });
@@ -1300,13 +1390,12 @@
           labels: rubros,
           datasets: [
             { label: 'CVs Disponibles', data: dispPorRubro, backgroundColor: '#2D5BFF', borderRadius: 6 },
-            { label: 'Contratados / En Proceso', data: contPorRubro, backgroundColor: '#10B981', borderRadius: 6 },
+            { label: 'Contratados / Proceso', data: contPorRubro, backgroundColor: '#10B981', borderRadius: 6 },
             { label: 'Cupos Abiertos', data: cuposPorRubro, backgroundColor: '#F59E0B', borderRadius: 6 }
           ]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false,
           scales: {
             y: { beginAtZero: true, ticks: { precision: 0 } },
             x: { grid: { display: false } }
@@ -1315,7 +1404,6 @@
         }
       });
 
-      // ---- GRÁFICO B: SATISFACCIÓN 360° PROMEDIO POR RUBRO ----
       const posById = {};
       postulantes.forEach(p => { posById[String(p.ID)] = p; });
       const empById = {};
@@ -1345,13 +1433,8 @@
           ]
         },
         options: {
-          indexAxis: 'y',
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            x: { beginAtZero: true, max: 5 },
-            y: { grid: { display: false } }
-          },
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          scales: { x: { beginAtZero: true, max: 5 }, y: { grid: { display: false } } },
           plugins: { legend: { position: 'bottom' } }
         }
       });
@@ -1437,7 +1520,7 @@
           <td><strong>${esc(ps.VacanteTitulo)}</strong><br><span style="font-size:0.76rem; color:var(--slate);">${esc(ps.EmpresaNombre)}</span></td>
           <td style="max-width:220px; font-size:0.79rem; color:var(--slate);">${esc(ps.MensajePostulante || '-')}</td>
           <td>
-            <select class="select" style="padding:6px 9px; font-size:0.79rem;" onchange="changeEstadoPostulacion('${esc(ps.ID)}', this.value)">
+            <select class="select" style="padding:6px 9px; font-size:0.79rem; width:auto;" onchange="changeEstadoPostulacion('${esc(ps.ID)}', this.value)">
               ${['Postulado','Preseleccionado','Entrevista','Contratado','Descartado'].map(st => `<option ${ps.Estado === st ? 'selected' : ''}>${st}</option>`).join('')}
             </select>
           </td>
@@ -1481,15 +1564,16 @@
         const isEmp = e.TipoEvaluador === 'EMPRESA_A_CONTRATADO';
         const lbls = LABELS_EVAL[e.TipoEvaluador] || LABELS_EVAL.EMPRESA_A_CONTRATADO;
         const sc = Number(e.PuntajeGeneral) >= 4 ? 'pill-green' : (Number(e.PuntajeGeneral) >= 3.2 ? 'pill-amber' : 'pill-red');
+        const per = normalizePeriodo(e.Periodo);
         return `
           <div class="eval-card">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
-              <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
+              <div style="min-width:0;">
                 <span class="pill ${isEmp ? 'pill-blue' : 'pill-green'}" style="margin-bottom:5px;">${isEmp ? 'Empresa → Contratado' : 'Contratado → Empresa'}</span>
                 <h4 style="font-size:0.93rem;">${esc(e.PostulanteNombre)}</h4>
-                <p style="font-size:0.77rem; color:var(--slate);">${esc(e.EmpresaNombre)} · Mes ${esc(e.MesNumero)} (${esc(e.Periodo || '')})</p>
+                <p style="font-size:0.77rem; color:var(--slate);">${esc(e.EmpresaNombre)} · Mes ${esc(e.MesNumero)} ${per ? '(' + esc(formatPeriodoLabel(per)) + ')' : ''}</p>
               </div>
-              <span class="pill ${sc}">★ ${esc(e.PuntajeGeneral)}</span>
+              <span class="pill ${sc}" style="flex-shrink:0;">★ ${esc(e.PuntajeGeneral)}</span>
             </div>
             ${[e.Puntaje1, e.Puntaje2, e.Puntaje3, e.Puntaje4].map((v, i) => `
               <div class="score-bar-row"><span>${lbls[i]}</span><div class="score-track"><div class="score-fill" style="width:${(Number(v)/5)*100}%"></div></div><strong>${esc(v)}</strong></div>`).join('')}
@@ -1854,7 +1938,6 @@
     }
 
     /* ==================== EXPORTACIÓN DE REPORTES (PDF Y EXCEL/CSV) ==================== */
-
     function openExportModal() {
       const sel = document.getElementById('exp_Empresa');
       const empresas = state.data.empresas || [];
@@ -1882,7 +1965,7 @@
 
       const evaluaciones = (state.data.evaluaciones || []).filter(e => {
         const matchEmp = !empId || String(e.EmpresaID) === String(empId);
-        const per = String(e.Periodo || '').trim();
+        const per = normalizePeriodo(e.Periodo);
         const matchYear = !year || per.startsWith(year);
         return matchEmp && matchYear;
       });
@@ -1909,7 +1992,7 @@
 
       const alertas = evaluaciones
         .filter(e => Number(e.PuntajeGeneral || 0) < 3.6)
-        .sort((a, b) => String(b.Periodo || '').localeCompare(String(a.Periodo || '')));
+        .sort((a, b) => normalizePeriodo(b.Periodo).localeCompare(normalizePeriodo(a.Periodo)));
 
       return {
         filtros: {
@@ -1956,10 +2039,10 @@
     @page { size: A4; margin: 14mm; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Segoe UI', Arial, sans-serif; color: #0F172A; background: #fff; font-size: 12px; line-height: 1.45; }
-    .no-print { background: #0F172A; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .no-print { background: #0F172A; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
     .no-print button { background: #2D5BFF; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
     .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px 30px; }
-    .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #2D5BFF; padding-bottom: 12px; margin-bottom: 18px; }
+    .header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; border-bottom: 3px solid #2D5BFF; padding-bottom: 12px; margin-bottom: 18px; }
     .header h1 { font-size: 20px; color: #0F172A; }
     .header small { color: #2D5BFF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 11px; }
     .meta { text-align: right; font-size: 11px; color: #475569; }
@@ -2048,12 +2131,15 @@
 
     <h2>3. Alertas y Oportunidades de Intervención (Puntajes inferiores a 3.6 ★)</h2>
     ${r.alertas.length
-      ? r.alertas.slice(0, 10).map(a => `
+      ? r.alertas.slice(0, 10).map(a => {
+        const per = normalizePeriodo(a.Periodo);
+        return `
         <div class="alert-box">
           <strong>${esc(a.EmpresaNombre)} — ${esc(a.PostulanteNombre)}</strong>
-          (${esc(a.Periodo || ('Mes ' + a.MesNumero))} · ${a.TipoEvaluador === 'CONTRATADO_A_EMPRESA' ? 'Trabajador → Empresa' : 'Empresa → Trabajador'} · <strong>${esc(a.PuntajeGeneral)} ★</strong>)<br>
+          (${esc(per ? formatPeriodoLabel(per) : ('Mes ' + a.MesNumero))} · ${a.TipoEvaluador === 'CONTRATADO_A_EMPRESA' ? 'Trabajador → Empresa' : 'Empresa → Trabajador'} · <strong>${esc(a.PuntajeGeneral)} ★</strong>)<br>
           "${esc(a.Comentarios || 'Sin comentarios')}" · <em>Dictamen: ${esc(a.Recomendacion)}</em>
-        </div>`).join('')
+        </div>`;
+      }).join('')
       : '<p style="color:#059669; font-weight:600; padding:6px 0;">No se registraron evaluaciones con puntajes críticos en el período seleccionado.</p>'}
 
     <div class="footer">
@@ -2130,7 +2216,7 @@
 
       r.evaluaciones.forEach(e => {
         rows.push([
-          e.ID, e.ContratoID, e.Periodo, e.MesNumero,
+          e.ID, e.ContratoID, normalizePeriodo(e.Periodo) || e.Periodo, e.MesNumero,
           e.TipoEvaluador === 'EMPRESA_A_CONTRATADO' ? 'Empresa -> Contratado' : 'Contratado -> Empresa',
           e.PostulanteNombre, e.EmpresaNombre,
           e.Puntaje1, e.Puntaje2, e.Puntaje3, e.Puntaje4, e.PuntajeGeneral,
