@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Empresas | Siancas Talento</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #2D5BFF;
+      --primary-dark: #1B3FD1;
+      --primary-soft: #EEF2FF;
+      --accent: #06B6D4;
+      --accent-dark: #0891B2;
+      --navy: #0F172A;
+      --slate: #475569;
+      --muted: #94A3B8;
+      --bg: #F6F8FC;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px rgba(45, 91, 255, 0.11);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--navy);
+      overflow-x: hidden; line-height: 1.5;
+    }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ==================== LAYOUT DESKTOP-FIRST ==================== */
+    .app-layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 270px; flex-shrink: 0; background: #0B1324; color: #E2E8F0;
+      display: flex; flex-direction: column; padding: 20px 15px;
+      position: fixed; inset: 0 auto 0 0; z-index: 40;
+      transition: transform 0.25s ease; overflow-y: auto;
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 12px;
+      padding: 4px 10px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 12px;
+    }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-dark), var(--primary));
+      color: #fff; display: grid; place-items: center; font-size: 1.1rem;
+      box-shadow: 0 8px 20px rgba(6,182,212,0.3); flex-shrink: 0;
+    }
+    .sidebar-brand strong { color: #fff; font-size: 1.02rem; display: block; line-height: 1.2; }
+    .sidebar-brand span { color: #38BDF8; font-size: 0.71rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .nav-section-label {
+      font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #64748B; font-weight: 700; padding: 10px 12px 5px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 11px;
+      padding: 10px 13px; border-radius: 12px; margin-bottom: 3px;
+      color: #CBD5E1; font-size: 0.87rem; font-weight: 500;
+      cursor: pointer; transition: all 0.18s; border: none; background: transparent;
+      width: 100%; text-align: left; font-family: inherit;
+    }
+    .nav-item i { width: 20px; text-align: center; font-size: 0.96rem; }
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--primary), #06B6D4);
+      color: #fff; font-weight: 600; box-shadow: 0 8px 20px rgba(45,91,255,0.32);
+    }
+    .nav-badge {
+      margin-left: auto; background: rgba(255,255,255,0.14);
+      padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+    }
+
+    .sidebar-footer {
+      margin-top: auto; padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .company-box {
+      background: rgba(255,255,255,0.06); border-radius: 12px; padding: 11px 12px;
+      margin-bottom: 8px;
+    }
+    .company-box strong { display: block; font-size: 0.84rem; color: #fff; line-height: 1.3; }
+    .company-box span { font-size: 0.72rem; color: #94A3B8; }
+
+    .main-area { flex: 1; margin-left: 270px; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); padding: 13px 28px;
+      position: sticky; top: 0; z-index: 25;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .mobile-menu-btn {
+      display: none; background: var(--primary-soft); color: var(--primary);
+      border: none; width: 40px; height: 40px; border-radius: 10px; font-size: 1.1rem; cursor: pointer;
+    }
+    .page-title h2 { font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
+    .page-title p { font-size: 0.78rem; color: var(--slate); }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .conn-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+      background: #FEF3C7; color: #92400E;
+    }
+    .conn-pill.live { background: #D1FAE5; color: #065F46; }
+
+    .content { padding: 24px 28px 48px; animation: fadeUp 0.28s ease; }
+
+    /* ==================== COMPONENTES UI ==================== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 16px; border-radius: 11px; border: none;
+      font-family: inherit; font-weight: 600; font-size: 0.85rem;
+      cursor: pointer; transition: all 0.2s ease; text-decoration: none; white-space: nowrap;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #436CFF); color: #fff; box-shadow: 0 6px 18px rgba(45,91,255,0.24); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(45,91,255,0.34); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-soft:hover { background: #E0E7FF; }
+    .btn-ai { background: linear-gradient(135deg, #4F46E5, #06B6D4); color: #fff; box-shadow: 0 6px 18px rgba(79,70,229,0.25); }
+    .btn-ai:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-success-soft { background: #ECFDF5; color: #059669; }
+    .btn-success-soft:hover { background: #D1FAE5; }
+    .btn-danger-soft { background: #FEF2F2; color: var(--danger); }
+    .btn-danger-soft:hover { background: #FEE2E2; }
+    .btn-sm { padding: 6px 10px; font-size: 0.77rem; border-radius: 9px; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 62%, #0891B2 100%);
+      color: #fff; border-radius: 22px; padding: 24px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      flex-wrap: wrap; margin-bottom: 22px; box-shadow: var(--shadow-md);
+    }
+    .hero-banner h3 { font-size: 1.28rem; font-weight: 800; margin-bottom: 4px; }
+    .hero-banner p { font-size: 0.86rem; color: #CBD5E1; max-width: 620px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 22px; }
+    .kpi-card {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px 22px; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .kpi-icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 1.15rem; }
+    .kpi-val { font-size: 1.82rem; font-weight: 800; line-height: 1.1; }
+    .kpi-label { font-size: 0.81rem; color: var(--slate); font-weight: 500; margin-top: 4px; }
+
+    .panel-grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; margin-bottom: 22px; }
+    .panel-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm);
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .card-header h3 { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+
+    .subtabs { display: inline-flex; background: #F1F5F9; padding: 4px; border-radius: 12px; gap: 4px; margin-bottom: 16px; }
+    .subtab-btn {
+      padding: 8px 15px; border-radius: 9px; border: none; background: transparent;
+      font-family: inherit; font-size: 0.83rem; font-weight: 700; color: var(--slate); cursor: pointer;
+    }
+    .subtab-btn.active { background: #fff; color: var(--primary); box-shadow: var(--shadow-sm); }
+
+    .toolbar { display: flex; gap: 11px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+    .input, .select, .textarea {
+      font-family: inherit; font-size: 0.86rem; padding: 9px 13px;
+      border-radius: 11px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--navy); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(45,91,255,0.12); }
+    .search-box { flex: 1; min-width: 220px; position: relative; }
+    .search-box input { width: 100%; padding-left: 38px; }
+    .search-box i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th {
+      text-align: left; padding: 11px 12px; font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate);
+      background: #F8FAFC; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 13px 12px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+    tr:hover td { background: #FAFBFD; }
+    .actions-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+    }
+    .pill-blue { background: #EEF2FF; color: #2D5BFF; }
+    .pill-green { background: #ECFDF5; color: #059669; }
+    .pill-amber { background: #FFFBEB; color: #D97706; }
+    .pill-red { background: #FEF2F2; color: #DC2626; }
+    .pill-slate { background: #F1F5F9; color: #475569; }
+    .stars { color: #F59E0B; font-weight: 700; white-space: nowrap; }
+
+    .eval-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+    .eval-card { border: 1px solid var(--border); border-radius: 16px; padding: 18px; background: #fff; }
+    .score-bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 0.78rem; }
+    .score-bar-row span:first-child { width: 155px; color: var(--slate); }
+    .score-track { flex: 1; height: 7px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
+    .score-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+
+    .ai-output {
+      background: linear-gradient(135deg, #F8FAFF 0%, #EEF2FF 100%);
+      border: 1.5px solid #C7D2FE; border-radius: 16px;
+      padding: 18px; margin-top: 14px; white-space: pre-wrap;
+      font-size: 0.87rem; line-height: 1.65; color: var(--navy); max-height: 400px; overflow-y: auto;
+    }
+
+    /* ==================== MODALES ==================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(4px);
+      z-index: 120; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+      border-radius: 22px; padding: 24px 26px; box-shadow: var(--shadow-lg); animation: fadeUp 0.22s ease;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+    .modal-close { width: 34px; height: 34px; border-radius: 10px; border: none; background: #F1F5F9; cursor: pointer; font-size: 1rem; color: var(--slate); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 0.78rem; font-weight: 700; color: var(--slate); }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+    #loader {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.42); backdrop-filter: blur(3px);
+      z-index: 250; display: none; align-items: center; justify-content: center;
+    }
+    .loader-box { background: #fff; padding: 22px 30px; border-radius: 18px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-lg); font-weight: 700; }
+    .spinner { width: 24px; height: 24px; border: 3px solid #E2E8F0; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.75s linear infinite; }
+    #toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 300;
+      background: var(--navy); color: #fff; padding: 13px 20px;
+      border-radius: 14px; font-size: 0.86rem; font-weight: 600;
+      box-shadow: var(--shadow-lg); display: none; align-items: center; gap: 10px;
+    }
+
+    @media (max-width: 1180px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .panel-grid-2, .panel-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-area { margin-left: 0; }
+      .mobile-menu-btn { display: grid; place-items: center; }
+      .form-grid, .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- ==================== SIDEBAR EMPRESA ==================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fa-solid fa-industry"></i></div>
+        <div>
+          <strong>Siancas Talento</strong>
+          <span>Portal Empresa</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Reclutamiento</div>
+      <button class="nav-item active" data-tab="resumen" onclick="switchTab('resumen')">
+        <i class="fa-solid fa-chart-line"></i> Resumen Corporativo
+      </button>
+      <button class="nav-item" data-tab="vacantes" onclick="switchTab('vacantes')">
+        <i class="fa-solid fa-briefcase"></i> Mis Vacantes
+        <span class="nav-badge" id="badgeVacantes">0</span>
+      </button>
+      <button class="nav-item" data-tab="talentos" onclick="switchTab('talentos')">
+        <i class="fa-solid fa-users-viewfinder"></i> Postulantes &amp; CVs
+        <span class="nav-badge" id="badgePostulaciones">0</span>
+      </button>
+
+      <div class="nav-section-label">Equipo &amp; Seguimiento</div>
+      <button class="nav-item" data-tab="contratos" onclick="switchTab('contratos')">
+        <i class="fa-solid fa-file-signature"></i> Mis Contratados
+        <span class="nav-badge" id="badgeContratos">0</span>
+      </button>
+      <button class="nav-item" data-tab="evaluaciones" onclick="switchTab('evaluaciones')">
+        <i class="fa-solid fa-star-half-stroke"></i> Evaluaciones Mensuales
+        <span class="nav-badge" id="badgeEvaluaciones">0</span>
+      </button>
+      <button class="nav-item" data-tab="ia" onclick="switchTab('ia')">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Matching &amp; IA RRHH
+      </button>
+
+      <div class="nav-section-label">Cuenta</div>
+      <button class="nav-item" data-tab="perfil" onclick="switchTab('perfil')">
+        <i class="fa-solid fa-building-user"></i> Perfil de Empresa
+      </button>
+
+      <div class="sidebar-footer">
+        <div class="company-box">
+          <strong id="sidebarCompanyName">Empresa Adherida</strong>
+          <span id="sidebarUserEmail">rrhh@empresa.com</span>
+        </div>
+        <button class="nav-item" onclick="window.location.href='index.html'">
+          <i class="fa-solid fa-globe"></i> Portada Pública
+        </button>
+        <button class="nav-item" style="color:#FCA5A5;" onclick="logout()">
+          <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN ==================== -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+          <div class="page-title">
+            <h2 id="topbarTitle">Resumen Corporativo</h2>
+            <p id="topbarSubtitle">Seguimiento de búsquedas, contratados activos y evaluaciones mensuales</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div id="connPill" class="conn-pill"><i class="fa-solid fa-circle"></i> <span id="connText">Modo Demo</span></div>
+          <button class="btn btn-primary btn-sm" onclick="openVacanteModal()">
+            <i class="fa-solid fa-plus"></i> Publicar Vacante
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="syncEmpresaData()">
+            <i class="fa-solid fa-rotate"></i> Sincronizar
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- ========== 1. RESUMEN ========== -->
+        <div id="tab-resumen" class="tab-panel">
+          <div class="hero-banner">
+            <div>
+              <h3 id="bannerCompanyTitle">Bienvenido al Portal de Empresas</h3>
+              <p id="bannerCompanySub">Publicá vacantes técnicas, filtrá candidatos con Gemini IA y realizá la evaluación mensual de tu personal incorporado vía Fundación Siancas.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn" style="background:#fff; color:var(--primary);" onclick="openEvalModal()">
+                <i class="fa-solid fa-star"></i> Evaluar Contratado
+              </button>
+              <button class="btn" style="background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.28);" onclick="switchTab('ia')">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Matching IA
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <div class="kpi-icon" style="background:#EEF2FF; color:var(--primary);"><i class="fa-solid fa-briefcase"></i></div>
+                <span class="pill pill-blue" id="kpiCupos">0 cupos</span>
+              </div>
+              <div class="kpi-val" id="kpiVacantes">0</div>
+              <div class="kpi-label">Vacantes Abiertas</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <div class="kpi-icon" style="background:#ECFEFF; color:#0891B2;"><i class="fa-solid fa-inbox"></i></div>
+                <span class="pill pill-slate" id="kpiDisponiblesBanco">0 en banco</span>
+              </div>
+              <div class="kpi-val" id="kpiPostulaciones">0</div>
+              <div class="kpi-label">Postulaciones Recibidas</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <div class="kpi-icon" style="background:#ECFDF5; color:#059669;"><i class="fa-solid fa-user-check"></i></div>
+                <span class="pill pill-green" id="kpiEnPrueba">0 en prueba</span>
+              </div>
+              <div class="kpi-val" id="kpiContratados">0</div>
+              <div class="kpi-label">Contratados Activos</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <div class="kpi-icon" style="background:#FFFBEB; color:#D97706;"><i class="fa-solid fa-award"></i></div>
+                <span class="pill pill-amber">Clima 360°</span>
+              </div>
+              <div class="kpi-val" id="kpiRatingEmpresa">--</div>
+              <div class="kpi-label">Tu Calificación por Personal</div>
+            </div>
+          </div>
+
+          <div class="panel-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-chart-bar" style="color:var(--primary)"></i> Desempeño del Equipo vs Clima Laboral</h3>
+              </div>
+              <div style="height:280px;"><canvas id="empChart"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-calendar-check" style="color:var(--accent-dark)"></i> Próximas Evaluaciones &amp; Alertas</h3>
+              </div>
+              <div id="empAlertsList" style="display:flex; flex-direction:column; gap:11px; max-height:280px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 2. MIS VACANTES ========== -->
+        <div id="tab-vacantes" class="tab-panel" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-briefcase" style="color:var(--primary)"></i> Mis Búsquedas y Vacantes</h3>
+              <button class="btn btn-primary" onclick="openVacanteModal()"><i class="fa-solid fa-plus"></i> Nueva Vacante</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Puesto</th><th>Rubro / Roster</th><th>Excluyentes &amp; Requisitos</th>
+                    <th>Cupos</th><th>Estado</th><th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyVacantes"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 3. POSTULANTES & BANCO DISPONIBLE ========== -->
+        <div id="tab-talentos" class="tab-panel" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-users-viewfinder" style="color:var(--primary)"></i> Postulantes y Talento Disponible</h3>
+              <div class="subtabs" style="margin-bottom:0;">
+                <button class="subtab-btn active" id="stBtnPostulados" onclick="switchTalentosSubtab('postulados')">Postulados a mis Vacantes</button>
+                <button class="subtab-btn" id="stBtnBanco" onclick="switchTalentosSubtab('banco')">Banco Disponible Siancas</button>
+              </div>
+            </div>
+
+            <!-- Subtab A: Postulados -->
+            <div id="subtab-postulados">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Fecha</th><th>Candidato</th><th>Vacante</th>
+                      <th>Perfil Técnico</th><th>Estado Proceso</th><th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbodyPostulaciones"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Subtab B: Banco Disponible -->
+            <div id="subtab-banco" style="display:none;">
+              <div class="toolbar">
+                <div class="search-box">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input class="input" id="searchBanco" placeholder="Filtrar por oficio, certificación, roster (14x14, 7x7) o localidad..." oninput="renderBanco()" />
+                </div>
+                <select class="select" id="filterBancoRubro" onchange="renderBanco()">
+                  <option value="">Todos los rubros</option>
+                  <option>Minería</option><option>Parque Industrial</option><option>Logística</option>
+                  <option>Metalmecánica</option><option>Higiene y Seguridad</option><option>Mantenimiento</option><option>Administración</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Candidato</th><th>Rubro &amp; Oficio</th><th>Roster / Licencia</th>
+                      <th>Certificaciones</th><th>Rating</th><th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbodyBanco"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 4. MIS CONTRATADOS ========== -->
+        <div id="tab-contratos" class="tab-panel" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-file-signature" style="color:var(--primary)"></i> Personal Contratado y Seguimiento Mensual</h3>
+              <button class="btn btn-primary" onclick="openContratoModal()"><i class="fa-solid fa-plus"></i> Registrar Contratación</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Trabajador &amp; Puesto</th><th>Modalidad / Roster</th><th>Seguimiento · Próx. Eval.</th>
+                    <th>Estado</th><th>Riesgo IA</th><th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyContratos"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 5. EVALUACIONES MENSUALES ========== -->
+        <div id="tab-evaluaciones" class="tab-panel" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-star-half-stroke" style="color:var(--primary)"></i> Evaluaciones Mensuales 360°</h3>
+              <button class="btn btn-primary" onclick="openEvalModal()">
+                <i class="fa-solid fa-star"></i> Evaluar Contratado (Mes actual)
+              </button>
+            </div>
+            <div class="toolbar">
+              <select class="select" id="filterEvalTipo" onchange="renderEvaluaciones()">
+                <option value="">Todas (Enviadas y Recibidas)</option>
+                <option value="EMPRESA_A_CONTRATADO">Enviadas (Empresa → Contratado)</option>
+                <option value="CONTRATADO_A_EMPRESA">Recibidas (Contratado → Empresa)</option>
+              </select>
+              <select class="select" id="filterEvalContrato" onchange="renderEvaluaciones()">
+                <option value="">Todos los contratados</option>
+              </select>
+            </div>
+            <div class="eval-grid" id="evalCardsContainer"></div>
+          </div>
+        </div>
+
+        <!-- ========== 6. COPILOTO IA CORPORATIVO ========== -->
+        <div id="tab-ia" class="tab-panel" style="display:none;">
+          <div class="panel-grid-3">
+            <div class="card">
+              <div class="card-header"><h3><i class="fa-solid fa-wand-magic-sparkles" style="color:#4F46E5"></i> Matching IA de Candidatos</h3></div>
+              <p style="font-size:0.82rem; color:var(--slate); margin-bottom:12px;">Elegí una de tus vacantes o escribí el perfil que buscás. Gemini analiza todo el banco de talentos de Siancas.</p>
+              <div class="form-group" style="margin-bottom:10px;">
+                <label>Mis vacantes activas</label>
+                <select class="select" id="aiVacanteSelect"><option value="">-- Búsqueda libre --</option></select>
+              </div>
+              <div class="form-group">
+                <label>Requisitos adicionales</label>
+                <textarea class="textarea" id="aiMatchInput" rows="3" placeholder="Ej: Operador con carnet C1/E2, experiencia en depósitos mineros y disponibilidad 14x14..."></textarea>
+              </div>
+              <button class="btn btn-ai" style="width:100%; margin-top:12px;" onclick="runAiMatch()"><i class="fa-solid fa-sparkles"></i> Encontrar TOP Candidatos</button>
+              <div id="aiMatchResult" class="ai-output" style="display:none;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3><i class="fa-solid fa-heart-pulse" style="color:var(--danger)"></i> Radar de Retención</h3></div>
+              <p style="font-size:0.82rem; color:var(--slate); margin-bottom:12px;">Evaluá el clima y riesgo de rotación temprana en cualquiera de tus contrataciones activas.</p>
+              <div class="form-group">
+                <label>Contratado a diagnosticar</label>
+                <select class="select" id="aiContratoRetSelect"></select>
+              </div>
+              <button class="btn btn-ai" style="width:100%; margin-top:12px;" onclick="runAiRetention()"><i class="fa-solid fa-brain"></i> Diagnosticar Retención</button>
+              <div id="aiRetentionResult" class="ai-output" style="display:none;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3><i class="fa-solid fa-clipboard-question" style="color:var(--accent-dark)"></i> Guía de Prueba Mensual</h3></div>
+              <p style="font-size:0.82rem; color:var(--slate); margin-bottom:12px;">Genera preguntas técnicas y de seguridad HSE a medida para evaluar a tu contratado este mes.</p>
+              <div class="form-group">
+                <label>Contrato / Puesto</label>
+                <select class="select" id="aiContratoTestSelect"></select>
+              </div>
+              <button class="btn btn-ai" style="width:100%; margin-top:12px;" onclick="runAiPruebaMensual()"><i class="fa-solid fa-file-lines"></i> Generar Guía del Mes</button>
+              <div id="aiTestResult" class="ai-output" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 7. PERFIL DE EMPRESA ========== -->
+        <div id="tab-perfil" class="tab-panel" style="display:none;">
+          <div class="card" style="max-width:780px;">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-building-user" style="color:var(--primary)"></i> Datos Corporativos de la Empresa</h3>
+            </div>
+            <form id="formPerfilEmpresa" onsubmit="submitPerfilEmpresa(event)">
+              <div class="form-grid">
+                <div class="form-group"><label>Razón Social *</label><input class="input" id="pe_RazonSocial" required></div>
+                <div class="form-group"><label>CUIT</label><input class="input" id="pe_CUIT"></div>
+                <div class="form-group"><label>Sector</label>
+                  <select class="select" id="pe_Sector"><option>Minería</option><option>Parque Industrial</option><option>Logística</option><option>Construcción / Servicios</option><option>Energía</option></select>
+                </div>
+                <div class="form-group"><label>Ubicación / Planta</label><input class="input" id="pe_Ubicacion"></div>
+                <div class="form-group"><label>Referente de RRHH</label><input class="input" id="pe_ContactoNombre"></div>
+                <div class="form-group"><label>Teléfono de Contacto</label><input class="input" id="pe_ContactoTel"></div>
+                <div class="form-group full"><label>Email Corporativo</label><input class="input" type="email" id="pe_ContactoEmail"></div>
+              </div>
+              <div class="modal-foot">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Guardar Cambios</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODALES                                                                -->
+  <!-- ====================================================================== -->
+
+  <!-- MODAL VACANTE -->
+  <div class="modal-backdrop" id="modalVacante">
+    <div class="modal">
+      <div class="modal-head"><h3>Publicar / Editar Vacante</h3><button class="modal-close" onclick="closeModal('modalVacante')"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="formVacante" onsubmit="submitVacante(event)">
+        <input type="hidden" id="vac_ID">
+        <div class="form-grid">
+          <div class="form-group full"><label>Título del Puesto *</label><input class="input" id="vac_TituloPuesto" required placeholder="Ej: Operador de Autoelevador / Técnico Electricista"></div>
+          <div class="form-group"><label>Rubro</label>
+            <select class="select" id="vac_Rubro"><option>Minería</option><option>Parque Industrial</option><option>Logística</option><option>Metalmecánica</option><option>Higiene y Seguridad</option><option>Mantenimiento</option><option>Administración</option></select>
+          </div>
+          <div class="form-group"><label>Roster / Turno</label>
+            <select class="select" id="vac_RosterTurno"><option>14x14</option><option>7x7</option><option>Turnos Rotativos</option><option>Lunes a Viernes</option></select>
+          </div>
+          <div class="form-group"><label>Localidad Preferida</label><input class="input" id="vac_LocalidadPreferida" value="General Güemes / Zona"></div>
+          <div class="form-group"><label>Cantidad de Cupos</label><input class="input" type="number" min="1" id="vac_CantidadCupos" value="1"></div>
+          <div class="form-group full"><label>Certificaciones / Carnets Excluyentes</label><input class="input" id="vac_CertificacionesExcluyentes" placeholder="Ej: LINTI, Bloqueo LOTO, Matrícula HSE, Carnet B1"></div>
+          <div class="form-group full"><label>Requisitos Técnicos y Descripción</label><textarea class="textarea" id="vac_RequisitosTecnicos" rows="3"></textarea></div>
+          <div class="form-group"><label>Estado</label><select class="select" id="vac_Estado"><option>Abierta</option><option>En Proceso</option><option>Cerrada</option></select></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalVacante')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Vacante</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CONTRATO -->
+  <div class="modal-backdrop" id="modalContrato">
+    <div class="modal">
+      <div class="modal-head"><h3>Registrar / Editar Contratación</h3><button class="modal-close" onclick="closeModal('modalContrato')"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="formContrato" onsubmit="submitContrato(event)">
+        <input type="hidden" id="ctr_ID">
+        <div class="form-grid">
+          <div class="form-group"><label>Postulante / Trabajador *</label><select class="select" id="ctr_PostulanteID" required></select></div>
+          <div class="form-group"><label>Vacante Asociada</label><select class="select" id="ctr_VacanteID"><option value="">-- Contratación directa --</option></select></div>
+          <div class="form-group"><label>Puesto Contratado *</label><input class="input" id="ctr_Puesto" required></div>
+          <div class="form-group"><label>Tipo de Contrato</label>
+            <select class="select" id="ctr_TipoContrato"><option>Período de Prueba</option><option>Plazo Fijo / Obra</option><option>Tiempo Indeterminado</option><option>Eventual / Contratista</option></select>
+          </div>
+          <div class="form-group"><label>Roster / Turno</label>
+            <select class="select" id="ctr_RosterTurno"><option>14x14</option><option>7x7</option><option>Turnos Rotativos</option><option>Lunes a Viernes</option></select>
+          </div>
+          <div class="form-group"><label>Salario Referencia</label><input class="input" id="ctr_SalarioRef" placeholder="$1.750.000"></div>
+          <div class="form-group"><label>Fecha de Ingreso *</label><input class="input" type="date" id="ctr_FechaInicio" required></div>
+          <div class="form-group"><label>Estado</label>
+            <select class="select" id="ctr_Estado"><option>Período Prueba</option><option>Activo</option><option>Finalizado</option><option>Rescindido</option></select>
+          </div>
+          <div class="form-group full"><label>Observaciones internas</label><textarea class="textarea" id="ctr_Notas" rows="2"></textarea></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalContrato')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Confirmar Contratación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EVALUACIÓN MENSUAL (EMPRESA -> CONTRATADO) -->
+  <div class="modal-backdrop" id="modalEval">
+    <div class="modal">
+      <div class="modal-head"><h3><i class="fa-solid fa-star" style="color:#F59E0B"></i> Evaluación Mensual del Contratado</h3><button class="modal-close" onclick="closeModal('modalEval')"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="formEval" onsubmit="submitEvaluacion(event)">
+        <div class="form-grid">
+          <div class="form-group full"><label>Trabajador Contratado *</label><select class="select" id="ev_ContratoID" required></select></div>
+          <div class="form-group"><label>Mes de Seguimiento (N°)</label><input class="input" type="number" min="1" max="36" id="ev_MesNumero" value="1" required></div>
+          <div class="form-group"><label>Período (AAAA-MM)</label><input class="input" type="month" id="ev_Periodo" required></div>
+
+          <div class="form-group"><label>Puntualidad y Asistencia (1 a 5)</label><input class="input" type="number" min="1" max="5" step="0.5" id="ev_P1" value="5" required></div>
+          <div class="form-group"><label>Seguridad e Higiene / HSE (1 a 5)</label><input class="input" type="number" min="1" max="5" step="0.5" id="ev_P2" value="5" required></div>
+          <div class="form-group"><label>Desempeño Técnico (1 a 5)</label><input class="input" type="number" min="1" max="5" step="0.5" id="ev_P3" value="4.5" required></div>
+          <div class="form-group"><label>Actitud y Trabajo en Equipo (1 a 5)</label><input class="input" type="number" min="1" max="5" step="0.5" id="ev_P4" value="5" required></div>
+
+          <div class="form-group full"><label>Dictamen del Mes</label>
+            <select class="select" id="ev_Recomendacion"><option>Continuar</option><option>Efectivizar</option><option>Requiere Mejoras</option><option>Alerta Crítica</option></select>
+          </div>
+          <div class="form-group full"><label>Comentarios y feedback de desempeño</label><textarea class="textarea" id="ev_Comentarios" rows="3" placeholder="Destacá cumplimiento de normas HSE, productividad, aspectos a reforzar..."></textarea></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalEval')">Cancelar</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Enviar Evaluación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL RESULTADO IA -->
+  <div class="modal-backdrop" id="modalAiResult">
+    <div class="modal">
+      <div class="modal-head"><h3 id="modalAiTitle">Análisis IA</h3><button class="modal-close" onclick="closeModal('modalAiResult')"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="modalAiOutput" class="ai-output" style="margin-top:0;"></div>
+      <div class="modal-foot">
+        <button class="btn btn-soft" onclick="copyAiModal()"><i class="fa-solid fa-copy"></i> Copiar</button>
+        <button class="btn btn-primary" onclick="closeModal('modalAiResult')">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loader"><div class="loader-box"><div class="spinner"></div><span id="loaderText">Cargando...</span></div></div>
+  <div id="toast"><i class="fa-solid fa-circle-info"></i> <span id="toastMsg"></span></div>
+
+  <script>
+    const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwBG3Y-mB5W2M2lRNiFyw4RAmj9rvm82ZLgQPVllIKNqd-r9gGC3mK2hFInLh_ZYxLS/exec';
+    const LABELS_EVAL = {
+      EMPRESA_A_CONTRATADO: ['Puntualidad y Asistencia', 'Seguridad e Higiene (HSE)', 'Desempeño Técnico', 'Actitud y Equipo'],
+      CONTRATADO_A_EMPRESA: ['Pago Salarial en Término', 'Seguridad y Provisión EPP', 'Clima Laboral y Trato', 'Horarios, Vianda y Transp.']
+    };
+
+    const state = {
+      apiUrl: localStorage.getItem('siancas_api_url') || DEFAULT_APPS_SCRIPT_URL,
+      session: null,
+      chart: null,
+      data: {}
+    };
+
+    function getDemoEmpresaData(empId) {
+      const isValle = empId === 'EMP-DEMO2';
+      if (isValle) {
+        return {
+          empresa: { ID: 'EMP-DEMO2', RazonSocial: 'Metalmecánica del Valle S.R.L.', CUIT: '30-70984512-3', Sector: 'Parque Industrial', Ubicacion: 'Parque Industrial Gral. Güemes - Lote 14', ContactoNombre: 'Lic. Andrea Paz', ContactoEmail: 'talento@metalvalle.com.ar', ContactoTel: '3874882100', VacantesActivas: 2, Estado: 'Activa', CalificacionPromedio: 3.25 },
+          vacantes: [
+            { ID: 'VAC-DEMO2', EmpresaID: 'EMP-DEMO2', EmpresaNombre: 'Metalmecánica del Valle S.R.L.', TituloPuesto: 'Técnico en Higiene y Seguridad', Rubro: 'Higiene y Seguridad', RosterTurno: 'Lunes a Viernes', RequisitosTecnicos: 'Control de contratistas, entrega de EPP y capacitaciones.', CertificacionesExcluyentes: 'Matrícula HSE vigente', LocalidadPreferida: 'General Güemes', CantidadCupos: 2, Estado: 'Abierta' }
+          ],
+          postulaciones: [
+            { ID: 'PST-DEMO1', VacanteID: 'VAC-DEMO2', VacanteTitulo: 'Técnico en Higiene y Seguridad', EmpresaID: 'EMP-DEMO2', EmpresaNombre: 'Metalmecánica del Valle S.R.L.', PostulanteID: 'POS-DEMO2', PostulanteNombre: 'Carla Belén Serrano', Estado: 'Preseleccionado', MensajePostulante: 'Cuento con matrícula vigente y disponibilidad inmediata.', FechaPostulacion: '2026-12-18' }
+          ],
+          candidatos: [
+            { ID: 'POS-DEMO2', NombreCompleto: 'Carla Belén Serrano', Telefono: '3875987654', Localidad: 'Campo Santo', Rubro: 'Higiene y Seguridad', PuestoOficio: 'Técnica en Seguridad e Higiene (HSE)', ExperienciaAnios: 4, Certificaciones: 'Matrícula HSE Salta, ISO 45001', DisponibilidadRoster: '7x7', LicenciaConducir: 'B1', CV_URL: '', Estado: 'Disponible', CalificacionPromedio: 4.9 },
+            { ID: 'POS-DEMO3', NombreCompleto: 'Matías Adrián Flores', Telefono: '3874112233', Localidad: 'General Güemes', Rubro: 'Metalmecánica', PuestoOficio: 'Soldador Calificado TIG / MIG', ExperienciaAnios: 8, Certificaciones: 'IRAM-IAS, Corte Plasma', DisponibilidadRoster: 'Lunes a Viernes', LicenciaConducir: 'B2', CV_URL: '', Estado: 'Contratado', CalificacionPromedio: 4.25 }
+          ],
+          contratos: [
+            { ID: 'CTR-DEMO2', PostulanteID: 'POS-DEMO3', PostulanteNombre: 'Matías Adrián Flores', EmpresaID: 'EMP-DEMO2', EmpresaNombre: 'Metalmecánica del Valle S.R.L.', Puesto: 'Soldador Oficial Especializado', TipoContrato: 'Período de Prueba', RosterTurno: 'Lunes a Viernes', SalarioRef: '$1.320.000', FechaInicio: '2026-10-15', Estado: 'Período Prueba', MesActualSeguimiento: 2, ProximaEvaluacion: '2026-12-22', RiesgoIA: 'Medio', Notas: 'Revisar reposición de guantes ignífugos.' }
+          ],
+          evaluaciones: [
+            { ID: 'EVA-3', ContratoID: 'CTR-DEMO2', PostulanteNombre: 'Matías Adrián Flores', EmpresaNombre: 'Metalmecánica del Valle S.R.L.', MesNumero: 2, Periodo: '2026-12', TipoEvaluador: 'EMPRESA_A_CONTRATADO', Puntaje1: 4, Puntaje2: 4, Puntaje3: 5, Puntaje4: 4, PuntajeGeneral: 4.25, Comentarios: 'Muy buen oficio técnico en taller.', Recomendacion: 'Efectivizar' },
+            { ID: 'EVA-4', ContratoID: 'CTR-DEMO2', PostulanteNombre: 'Matías Adrián Flores', EmpresaNombre: 'Metalmecánica del Valle S.R.L.', MesNumero: 2, Periodo: '2026-12', TipoEvaluador: 'CONTRATADO_A_EMPRESA', Puntaje1: 4, Puntaje2: 2, Puntaje3: 4, Puntaje4: 3, PuntajeGeneral: 3.25, Comentarios: 'Demora en reposición de guantes ignífugos y máscara.', Recomendacion: 'Requiere Mejoras' }
+          ]
+        };
+      }
+      return {
+        empresa: { ID: 'EMP-DEMO1', RazonSocial: 'Litio Norte & Servicios Mineros S.A.', CUIT: '30-71589234-9', Sector: 'Minería', Ubicacion: 'Nodo Logístico Gral. Güemes / Puna', ContactoNombre: 'Ing. Marcos Salvatierra', ContactoEmail: 'rrhh@litionorte.com', ContactoTel: '3874550190', VacantesActivas: 3, Estado: 'Activa', CalificacionPromedio: 4.75 },
+        vacantes: [
+          { ID: 'VAC-DEMO1', EmpresaID: 'EMP-DEMO1', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', TituloPuesto: 'Técnico Electricista de Planta', Rubro: 'Mantenimiento', RosterTurno: '14x14', RequisitosTecnicos: 'Tableros MT/BT y mantenimiento preventivo PLC.', CertificacionesExcluyentes: 'Bloqueo LOTO, Riesgo Eléctrico, Carnet B1', LocalidadPreferida: 'General Güemes / Campo Santo / El Bordo', CantidadCupos: 3, Estado: 'Abierta' }
+        ],
+        postulaciones: [
+          { ID: 'PST-DEMO2', VacanteID: 'VAC-DEMO1', VacanteTitulo: 'Técnico Electricista de Planta', EmpresaID: 'EMP-DEMO1', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', PostulanteID: 'POS-DEMO4', PostulanteNombre: 'Franco Nicolás Giménez', Estado: 'Postulado', MensajePostulante: '6 años en mantenimiento industrial y disponibilidad 14x14.', FechaPostulacion: '2026-12-19' }
+        ],
+        candidatos: [
+          { ID: 'POS-DEMO1', NombreCompleto: 'Lucas Ezequiel Maidana', Telefono: '3875123456', Localidad: 'General Güemes', Rubro: 'Minería', PuestoOficio: 'Operador de Autoelevador y Logística', ExperienciaAnios: 5, Certificaciones: 'Autoelevador, Manejo Defensivo 4x4, Altura', DisponibilidadRoster: '14x14', LicenciaConducir: 'C1 / E2', CV_URL: '', Estado: 'Contratado', CalificacionPromedio: 4.75 },
+          { ID: 'POS-DEMO2', NombreCompleto: 'Carla Belén Serrano', Telefono: '3875987654', Localidad: 'Campo Santo', Rubro: 'Higiene y Seguridad', PuestoOficio: 'Técnica en Seguridad e Higiene (HSE)', ExperienciaAnios: 4, Certificaciones: 'Matrícula HSE Salta, ISO 45001', DisponibilidadRoster: '7x7', LicenciaConducir: 'B1', CV_URL: '', Estado: 'Disponible', CalificacionPromedio: 4.9 },
+          { ID: 'POS-DEMO4', NombreCompleto: 'Franco Nicolás Giménez', Telefono: '3875334499', Localidad: 'El Bordo', Rubro: 'Mantenimiento', PuestoOficio: 'Electricista Industrial MT/BT', ExperienciaAnios: 6, Certificaciones: 'Tableros PLC, Bloqueo LOTO, Riesgo Eléctrico', DisponibilidadRoster: '14x14', LicenciaConducir: 'B1', CV_URL: '', Estado: 'Disponible', CalificacionPromedio: 0 }
+        ],
+        contratos: [
+          { ID: 'CTR-DEMO1', PostulanteID: 'POS-DEMO1', PostulanteNombre: 'Lucas Ezequiel Maidana', EmpresaID: 'EMP-DEMO1', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', Puesto: 'Operador Logístico de Base', TipoContrato: 'Tiempo Indeterminado', RosterTurno: '14x14', SalarioRef: '$1.850.000', FechaInicio: '2026-09-01', Estado: 'Activo', MesActualSeguimiento: 3, ProximaEvaluacion: '2026-12-31', RiesgoIA: 'Bajo', Notas: 'Excelente desempeño en base Güemes.' }
+        ],
+        evaluaciones: [
+          { ID: 'EVA-1', ContratoID: 'CTR-DEMO1', PostulanteNombre: 'Lucas Ezequiel Maidana', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', MesNumero: 1, Periodo: '2026-10', TipoEvaluador: 'EMPRESA_A_CONTRATADO', Puntaje1: 5, Puntaje2: 5, Puntaje3: 4, Puntaje4: 5, PuntajeGeneral: 4.75, Comentarios: 'Muy responsable con normas HSE y puntualidad.', Recomendacion: 'Continuar' },
+          { ID: 'EVA-2', ContratoID: 'CTR-DEMO1', PostulanteNombre: 'Lucas Ezequiel Maidana', EmpresaNombre: 'Litio Norte & Servicios Mineros S.A.', MesNumero: 1, Periodo: '2026-10', TipoEvaluador: 'CONTRATADO_A_EMPRESA', Puntaje1: 5, Puntaje2: 5, Puntaje3: 4.5, Puntaje4: 4.5, PuntajeGeneral: 4.75, Comentarios: 'Sueldo en término y provisión completa de EPP.', Recomendacion: 'Continuar' }
+        ]
+      };
+    }
+
+    /* ==================== GUARDIA DE SESIÓN (ROL EMPRESA) ==================== */
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const raw = localStorage.getItem('siancas_session');
+        if (!raw) return window.location.replace('index.html');
+        state.session = JSON.parse(raw);
+        if (!state.session || !state.session.user || (state.session.user.rol !== 'EMPRESA' && state.session.user.rol !== 'ADMIN')) {
+          return window.location.replace((state.session && state.session.redirect) || 'index.html');
+        }
+      } catch (_) {
+        return window.location.replace('index.html');
+      }
+
+      document.getElementById('sidebarUserEmail').textContent = state.session.user.email || '';
+
+      if (isLiveMode()) {
+        document.getElementById('connPill').classList.add('live');
+        document.getElementById('connText').textContent = 'Google Sheets en Vivo';
+        await syncEmpresaData();
+      } else {
+        document.getElementById('connText').textContent = 'Modo Demo Local';
+        state.data = getDemoEmpresaData(state.session.user.entidadId);
+        renderAll();
+      }
+    });
+
+    function isLiveMode() { return Boolean(state.apiUrl && state.session && !state.session.demoMode); }
+
+    async function apiCall(action, payload = {}) {
+      const resp = await fetch(state.apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, token: state.session.user.token, payload })
+      });
+      const json = await resp.json();
+      if (!json.ok) {
+        if (/Sesión|Acceso denegado/i.test(json.error || '')) {
+          localStorage.removeItem('siancas_session');
+          window.location.replace('index.html');
+        }
+        throw new Error(json.error || 'Error en servidor.');
+      }
+      return json;
+    }
+
+    async function syncEmpresaData() {
+      if (!isLiveMode()) { renderAll(); return toast('Modo Demo Local activo.'); }
+      try {
+        setLoading(true, 'Sincronizando tu portal corporativo...');
+        const res = await apiCall('bootstrapEmpresa');
+        state.data = res.data;
+        renderAll();
+        toast('Datos actualizados.');
+      } catch (err) { toast(err.message); }
+      finally { setLoading(false); }
+    }
+
+    async function logout() {
+      try { if (isLiveMode()) await apiCall('logout'); } catch (_) {}
+      localStorage.removeItem('siancas_session');
+      window.location.replace('index.html');
+    }
+
+    /* ==================== UTILIDADES ==================== */
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
+    function setLoading(on, txt = 'Procesando...') {
+      document.getElementById('loaderText').textContent = txt;
+      document.getElementById('loader').style.display = on ? 'flex' : 'none';
+    }
+    let toastT;
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.style.display = 'flex';
+      clearTimeout(toastT);
+      toastT = setTimeout(() => t.style.display = 'none', 3600);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+      document.getElementById('tab-' + tab).style.display = 'block';
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      const meta = {
+        resumen: ['Resumen Corporativo', 'Seguimiento de búsquedas, contratados activos y clima laboral 360°'],
+        vacantes: ['Mis Vacantes', 'Administrá tus búsquedas abiertas para el sector minero e industrial'],
+        talentos: ['Postulantes & Banco Siancas', 'Revisá candidatos inscriptos y explorá CVs disponibles verificados'],
+        contratos: ['Mis Contratados', 'Seguimiento mensual de personal incorporado y alertas de retención'],
+        evaluaciones: ['Evaluaciones Mensuales 360°', 'Calificá el desempeño mensual y consultá el feedback del equipo'],
+        ia: ['Matching & IA RRHH', 'Herramientas con Gemini para filtrar CVs, diagnosticar retención y armar pruebas'],
+        perfil: ['Perfil de Empresa', 'Información institucional y contacto de Recursos Humanos']
+      };
+      document.getElementById('topbarTitle').textContent = meta[tab][0];
+      document.getElementById('topbarSubtitle').textContent = meta[tab][1];
+      document.getElementById('sidebar').classList.remove('open');
+      renderAll();
+    }
+
+    function switchTalentosSubtab(mode) {
+      document.getElementById('subtab-postulados').style.display = mode === 'postulados' ? 'block' : 'none';
+      document.getElementById('subtab-banco').style.display = mode === 'banco' ? 'block' : 'none';
+      document.getElementById('stBtnPostulados').classList.toggle('active', mode === 'postulados');
+      document.getElementById('stBtnBanco').classList.toggle('active', mode === 'banco');
+    }
+
+    /* ==================== RENDERIZADO ==================== */
+    function renderAll() {
+      const emp = state.data.empresa || {};
+      const vacantes = state.data.vacantes || [];
+      const postulaciones = state.data.postulaciones || [];
+      const candidatos = state.data.candidatos || [];
+      const contratos = state.data.contratos || [];
+      const evaluaciones = state.data.evaluaciones || [];
+
+      document.getElementById('sidebarCompanyName').textContent = emp.RazonSocial || 'Mi Empresa';
+      document.getElementById('bannerCompanyTitle').textContent = emp.RazonSocial || 'Portal Corporativo';
+      document.getElementById('bannerCompanySub').textContent = `${emp.Sector || 'Industria / Minería'} · ${emp.Ubicacion || 'General Güemes, Salta'} · Referente: ${emp.ContactoNombre || state.session.user.nombre}`;
+
+      document.getElementById('badgeVacantes').textContent = vacantes.length;
+      document.getElementById('badgePostulaciones').textContent = postulaciones.length;
+      document.getElementById('badgeContratos').textContent = contratos.length;
+      document.getElementById('badgeEvaluaciones').textContent = evaluaciones.length;
+
+      renderResumen();
+      renderVacantes();
+      renderPostulaciones();
+      renderBanco();
+      renderContratos();
+      renderEvaluaciones();
+      renderPerfilForm();
+      populateSelects();
+    }
+
+    function renderResumen() {
+      const { empresa = {}, vacantes = [], postulaciones = [], candidatos = [], contratos = [], evaluaciones = [] } = state.data;
+      const abiertas = vacantes.filter(v => v.Estado === 'Abierta');
+      const cupos = abiertas.reduce((a, b) => a + Number(b.CantidadCupos || 0), 0);
+      const disp = candidatos.filter(c => c.Estado === 'Disponible').length;
+      const activos = contratos.filter(c => c.Estado === 'Activo' || c.Estado === 'Período Prueba').length;
+      const prueba = contratos.filter(c => c.Estado === 'Período Prueba').length;
+
+      document.getElementById('kpiVacantes').textContent = abiertas.length;
+      document.getElementById('kpiCupos').textContent = cupos + ' cupos';
+      document.getElementById('kpiPostulaciones').textContent = postulaciones.length;
+      document.getElementById('kpiDisponiblesBanco').textContent = disp + ' en banco';
+      document.getElementById('kpiContratados').textContent = activos;
+      document.getElementById('kpiEnPrueba').textContent = prueba + ' en prueba';
+      document.getElementById('kpiRatingEmpresa').textContent = Number(empresa.CalificacionPromedio) > 0 ? empresa.CalificacionPromedio + ' ★' : 'Sin eval.';
+
+      // Alertas & Próximas evaluaciones
+      const alerts = [];
+      contratos.filter(c => c.Estado === 'Activo' || c.Estado === 'Período Prueba').forEach(c => {
+        alerts.push({
+          cls: c.RiesgoIA === 'Alto' ? 'pill-red' : (c.RiesgoIA === 'Medio' ? 'pill-amber' : 'pill-blue'),
+          icon: 'fa-calendar-day',
+          title: `Evaluación Mes ${c.MesActualSeguimiento || 1}: ${c.PostulanteNombre}`,
+          desc: `${c.Puesto} (${c.RosterTurno}) · Próxima revisión: ${c.ProximaEvaluacion || 'Pendiente'} · Riesgo IA: ${c.RiesgoIA || 'Sin evaluar'}.`
+        });
+      });
+      evaluaciones.filter(e => e.TipoEvaluador === 'CONTRATADO_A_EMPRESA' && Number(e.PuntajeGeneral) < 3.8).forEach(e => {
+        alerts.push({
+          cls: 'pill-red', icon: 'fa-triangle-exclamation',
+          title: `Oportunidad de mejora detectada (${e.PuntajeGeneral}★)`,
+          desc: `Feedback del Mes ${e.MesNumero}: "${e.Comentarios}"`
+        });
+      });
+      if (!alerts.length) {
+        alerts.push({ cls: 'pill-green', icon: 'fa-circle-check', title: 'Todo al día', desc: 'Publicá vacantes o registrá tus contrataciones para iniciar el seguimiento mensual.' });
+      }
+      document.getElementById('empAlertsList').innerHTML = alerts.map(a => `
+        <div style="padding:13px; border:1px solid var(--border); border-radius:14px; background:#FAFBFD;">
+          <span class="pill ${a.cls}" style="margin-bottom:5px;"><i class="fa-solid ${a.icon}"></i> ${esc(a.title)}</span>
+          <p style="font-size:0.8rem; color:var(--slate);">${esc(a.desc)}</p>
+        </div>`).join('');
+
+      // Gráfico
+      const meses = [...new Set(evaluaciones.map(e => Number(e.MesNumero || 1)))].sort((a,b) => a - b);
+      const axis = meses.length ? meses : [1];
+      const avgBy = (tipo) => axis.map(m => {
+        const ls = evaluaciones.filter(e => Number(e.MesNumero) === m && e.TipoEvaluador === tipo);
+        return ls.length ? +(ls.reduce((a, b) => a + Number(b.PuntajeGeneral), 0) / ls.length).toFixed(2) : 0;
+      });
+      if (state.chart) state.chart.destroy();
+      state.chart = new Chart(document.getElementById('empChart'), {
+        type: 'bar',
+        data: {
+          labels: axis.map(m => 'Mes ' + m),
+          datasets: [
+            { label: 'Desempeño del Personal', data: avgBy('EMPRESA_A_CONTRATADO'), backgroundColor: '#2D5BFF', borderRadius: 8 },
+            { label: 'Clima / Empresa (Feedback)', data: avgBy('CONTRATADO_A_EMPRESA'), backgroundColor: '#06B6D4', borderRadius: 8 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 5 } }, plugins: { legend: { position: 'bottom' } } }
+      });
+    }
+
+    function renderVacantes() {
+      const list = state.data.vacantes || [];
+      document.getElementById('tbodyVacantes').innerHTML = list.map(v => `
+        <tr>
+          <td><strong>${esc(v.TituloPuesto)}</strong><br><span style="font-size:0.76rem; color:var(--slate);">${esc(v.LocalidadPreferida || 'General Güemes')}</span></td>
+          <td><span class="pill pill-slate">${esc(v.Rubro)}</span><br><span class="pill pill-blue" style="margin-top:4px;">${esc(v.RosterTurno)}</span></td>
+          <td style="max-width:260px; font-size:0.79rem; color:var(--slate);"><strong>Excluyentes:</strong> ${esc(v.CertificacionesExcluyentes || '-')}<br>${esc(v.RequisitosTecnicos || '')}</td>
+          <td><strong>${esc(v.CantidadCupos)}</strong></td>
+          <td><span class="pill ${v.Estado === 'Abierta' ? 'pill-green' : 'pill-slate'}">${esc(v.Estado)}</span></td>
+          <td>
+            <div class="actions-row">
+              <button class="btn btn-ai btn-sm" onclick="matchFromVacante('${esc(v.ID)}')"><i class="fa-solid fa-sparkles"></i> Match IA</button>
+              <button class="btn btn-outline btn-sm" onclick="openVacanteModal('${esc(v.ID)}')"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-danger-soft btn-sm" onclick="deleteVacante('${esc(v.ID)}')"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>`).join('') || `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:26px;">Todavía no publicaste vacantes. Hacé clic en "Nueva Vacante".</td></tr>`;
+    }
+
+    function renderPostulaciones() {
+      const postulaciones = state.data.postulaciones || [];
+      const candidatos = state.data.candidatos || [];
+      document.getElementById('tbodyPostulaciones').innerHTML = postulaciones.map(ps => {
+        const cand = candidatos.find(c => c.ID === ps.PostulanteID) || {};
+        const wa = String(cand.Telefono || '').replace(/\D/g, '');
+        return `
+          <tr>
+            <td>${esc(ps.FechaPostulacion || '-')}</td>
+            <td><strong>${esc(ps.PostulanteNombre)}</strong><br><span style="font-size:0.75rem; color:var(--slate);">${esc(cand.Localidad || '')}</span></td>
+            <td><strong>${esc(ps.VacanteTitulo)}</strong><br><span style="font-size:0.75rem; color:var(--slate);">${esc(ps.MensajePostulante || '')}</span></td>
+            <td style="font-size:0.78rem; color:var(--slate);">
+              ${esc(cand.PuestoOficio || '-')} · Roster: <strong>${esc(cand.DisponibilidadRoster || '-')}</strong><br>
+              Cert: ${esc(cand.Certificaciones || '-')}
+            </td>
+            <td>
+              <select class="select" style="padding:6px 9px; font-size:0.79rem;" onchange="updateEstadoPostulacion('${esc(ps.ID)}', this.value)">
+                ${['Postulado','Preseleccionado','Entrevista','Contratado','Descartado'].map(st => `<option ${ps.Estado === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </td>
+            <td>
+              <div class="actions-row">
+                ${cand.CV_URL ? `<a class="btn btn-soft btn-sm" href="${esc(cand.CV_URL)}" target="_blank" title="Ver CV PDF"><i class="fa-solid fa-file-pdf"></i></a>` : ''}
+                ${wa ? `<a class="btn btn-success-soft btn-sm" href="https://wa.me/549${wa}" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>` : ''}
+                <button class="btn btn-ai btn-sm" onclick="runAiPerfil('${esc(ps.PostulanteID)}')" title="Resumen IA"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                <button class="btn btn-success-soft btn-sm" onclick="contratarDesdePostulacion('${esc(ps.ID)}')"><i class="fa-solid fa-file-signature"></i> Contratar</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('') || `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:26px;">Aún no recibiste postulaciones. También podés explorar el Banco Disponible.</td></tr>`;
+    }
+
+    function renderBanco() {
+      const q = (document.getElementById('searchBanco').value || '').toLowerCase();
+      const rub = document.getElementById('filterBancoRubro').value;
+      const list = (state.data.candidatos || []).filter(c =>
+        c.Estado === 'Disponible' &&
+        (!q || JSON.stringify(c).toLowerCase().includes(q)) &&
+        (!rub || c.Rubro === rub)
+      );
+      document.getElementById('tbodyBanco').innerHTML = list.map(p => {
+        const wa = String(p.Telefono || '').replace(/\D/g, '');
+        return `
+          <tr>
+            <td><strong>${esc(p.NombreCompleto)}</strong><br><span style="font-size:0.76rem; color:var(--slate);">${esc(p.Localidad)}</span></td>
+            <td><span class="pill pill-slate">${esc(p.Rubro)}</span><br><span style="font-size:0.81rem; font-weight:600;">${esc(p.PuestoOficio)} (${esc(p.ExperienciaAnios || 0)} años)</span></td>
+            <td><span class="pill pill-blue">${esc(p.DisponibilidadRoster)}</span><br><span style="font-size:0.75rem; color:var(--slate);">Lic: ${esc(p.LicenciaConducir || '-')}</span></td>
+            <td style="max-width:210px; font-size:0.79rem; color:var(--slate);">${esc(p.Certificaciones || '-')}</td>
+            <td><span class="stars">${Number(p.CalificacionPromedio) > 0 ? '★ ' + p.CalificacionPromedio : 'Nuevo'}</span></td>
+            <td>
+              <div class="actions-row">
+                ${p.CV_URL ? `<a class="btn btn-soft btn-sm" href="${esc(p.CV_URL)}" target="_blank" title="Ver CV PDF"><i class="fa-solid fa-file-pdf"></i></a>` : ''}
+                ${wa ? `<a class="btn btn-success-soft btn-sm" href="https://wa.me/549${wa}" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>` : ''}
+                <button class="btn btn-ai btn-sm" onclick="runAiPerfil('${esc(p.ID)}')" title="Evaluar perfil con IA"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                <button class="btn btn-primary btn-sm" onclick="contratarCandidatoDirecto('${esc(p.ID)}')"><i class="fa-solid fa-user-plus"></i> Contratar</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('') || `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:26px;">No hay perfiles disponibles con ese filtro.</td></tr>`;
+    }
+
+    function renderContratos() {
+      document.getElementById('tbodyContratos').innerHTML = (state.data.contratos || []).map(c => {
+        const estCls = c.Estado === 'Activo' ? 'pill-green' : (c.Estado === 'Período Prueba' ? 'pill-amber' : 'pill-slate');
+        const riskCls = c.RiesgoIA === 'Alto' ? 'pill-red' : (c.RiesgoIA === 'Medio' ? 'pill-amber' : (c.RiesgoIA === 'Bajo' ? 'pill-green' : 'pill-slate'));
+        return `
+          <tr>
+            <td><strong>${esc(c.PostulanteNombre)}</strong><br><span style="font-size:0.77rem; color:var(--slate);">${esc(c.Puesto)} ${c.SalarioRef ? '· ' + esc(c.SalarioRef) : ''}</span></td>
+            <td><span class="pill pill-slate">${esc(c.TipoContrato)}</span><br><span class="pill pill-blue" style="margin-top:4px;">${esc(c.RosterTurno)}</span></td>
+            <td><strong>Mes ${esc(c.MesActualSeguimiento || 1)}</strong> (Inicio: ${esc(c.FechaInicio)})<br><span style="font-size:0.75rem; color:var(--primary); font-weight:700;">Próx. Eval: ${esc(c.ProximaEvaluacion || 'Pendiente')}</span></td>
+            <td><span class="pill ${estCls}">${esc(c.Estado)}</span></td>
+            <td><span class="pill ${riskCls}">${esc(c.RiesgoIA || 'Sin evaluar')}</span></td>
+            <td>
+              <div class="actions-row">
+                <button class="btn btn-primary btn-sm" onclick="openEvalModal('${esc(c.ID)}')"><i class="fa-solid fa-star"></i> Evaluar Mes</button>
+                <button class="btn btn-ai btn-sm" onclick="runAiPruebaMensual('${esc(c.ID)}')" title="Guía de prueba mensual IA"><i class="fa-solid fa-clipboard-question"></i></button>
+                <button class="btn btn-outline btn-sm" onclick="openContratoModal('${esc(c.ID)}')" title="Editar"><i class="fa-solid fa-pen"></i></button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('') || `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:26px;">Todavía no registraste contrataciones.</td></tr>`;
+    }
+
+    function renderEvaluaciones() {
+      const tipo = document.getElementById('filterEvalTipo').value;
+      const ctr = document.getElementById('filterEvalContrato').value;
+      const list = (state.data.evaluaciones || []).filter(e => (!tipo || e.TipoEvaluador === tipo) && (!ctr || e.ContratoID === ctr));
+      document.getElementById('evalCardsContainer').innerHTML = list.map(e => {
+        const isEmp = e.TipoEvaluador === 'EMPRESA_A_CONTRATADO';
+        const lbls = LABELS_EVAL[e.TipoEvaluador] || LABELS_EVAL.EMPRESA_A_CONTRATADO;
+        const sc = Number(e.PuntajeGeneral) >= 4 ? 'pill-green' : (Number(e.PuntajeGeneral) >= 3.2 ? 'pill-amber' : 'pill-red');
+        return `
+          <div class="eval-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+              <div>
+                <span class="pill ${isEmp ? 'pill-blue' : 'pill-green'}" style="margin-bottom:5px;">${isEmp ? 'Enviada: Empresa → Contratado' : 'Recibida: Contratado → Empresa'}</span>
+                <h4 style="font-size:0.93rem;">${esc(e.PostulanteNombre)}</h4>
+                <p style="font-size:0.77rem; color:var(--slate);">Mes ${esc(e.MesNumero)} (${esc(e.Periodo || '')})</p>
+              </div>
+              <span class="pill ${sc}">★ ${esc(e.PuntajeGeneral)}</span>
+            </div>
+            ${[e.Puntaje1, e.Puntaje2, e.Puntaje3, e.Puntaje4].map((v, i) => `
+              <div class="score-bar-row"><span>${lbls[i]}</span><div class="score-track"><div class="score-fill" style="width:${(Number(v)/5)*100}%"></div></div><strong>${esc(v)}</strong></div>`).join('')}
+            <div style="margin-top:10px; padding-top:9px; border-top:1px solid #F1F5F9; font-size:0.8rem; color:var(--slate);">
+              <strong style="color:var(--navy);">Dictamen: ${esc(e.Recomendacion)}</strong><br>"${esc(e.Comentarios || 'Sin comentarios.')}"
+            </div>
+          </div>`;
+      }).join('') || `<p style="color:var(--muted); padding:16px;">No hay evaluaciones registradas para este filtro.</p>`;
+    }
+
+    function renderPerfilForm() {
+      const emp = state.data.empresa || {};
+      ['RazonSocial','CUIT','Sector','Ubicacion','ContactoNombre','ContactoTel','ContactoEmail']
+        .forEach(k => { const el = document.getElementById('pe_' + k); if (el) el.value = emp[k] ?? ''; });
+    }
+
+    function populateSelects() {
+      const { candidatos = [], vacantes = [], contratos = [] } = state.data;
+      const fill = (id, arr, vFn, tFn, first) => {
+        const el = document.getElementById(id); if (!el) return;
+        const prev = el.value;
+        el.innerHTML = (first ? `<option value="">${first}</option>` : '') + arr.map(i => `<option value="${esc(vFn(i))}">${esc(tFn(i))}</option>`).join('');
+        if (prev) el.value = prev;
+      };
+      fill('ctr_PostulanteID', candidatos, c => c.ID, c => `${c.NombreCompleto} (${c.PuestoOficio || c.Rubro})`);
+      fill('ctr_VacanteID', vacantes, v => v.ID, v => v.TituloPuesto, '-- Contratación directa --');
+      fill('ev_ContratoID', contratos, c => c.ID, c => `${c.PostulanteNombre} · ${c.Puesto} (Mes ${c.MesActualSeguimiento || 1})`);
+      fill('filterEvalContrato', contratos, c => c.ID, c => `${c.PostulanteNombre} (${c.Puesto})`, 'Todos los contratados');
+      fill('aiVacanteSelect', vacantes.filter(v => v.Estado !== 'Cerrada'), v => v.ID, v => `${v.TituloPuesto} (${v.RosterTurno})`, '-- Búsqueda libre --');
+      fill('aiContratoRetSelect', contratos, c => c.ID, c => `${c.PostulanteNombre} · ${c.Puesto}`);
+      fill('aiContratoTestSelect', contratos, c => c.ID, c => `${c.PostulanteNombre} · ${c.Puesto} (Mes ${c.MesActualSeguimiento || 1})`);
+    }
+
+    /* ==================== CRUD ACCIONES ==================== */
+    function openVacanteModal(id) {
+      document.getElementById('formVacante').reset(); document.getElementById('vac_ID').value = '';
+      if (id) {
+        const v = (state.data.vacantes || []).find(x => x.ID === id);
+        if (v) ['ID','TituloPuesto','Rubro','RosterTurno','LocalidadPreferida','CantidadCupos','CertificacionesExcluyentes','RequisitosTecnicos','Estado']
+          .forEach(k => { const el = document.getElementById('vac_' + k); if (el) el.value = v[k] ?? ''; });
+      }
+      openModal('modalVacante');
+    }
+
+    async function submitVacante(e) {
+      e.preventDefault();
+      const payload = {};
+      ['ID','TituloPuesto','Rubro','RosterTurno','LocalidadPreferida','CantidadCupos','CertificacionesExcluyentes','RequisitosTecnicos','Estado']
+        .forEach(k => payload[k] = document.getElementById('vac_' + k).value);
+      if (!isLiveMode()) {
+        payload.EmpresaID = state.data.empresa.ID;
+        payload.EmpresaNombre = state.data.empresa.RazonSocial;
+        if (!payload.ID) { payload.ID = 'VAC-' + Date.now(); state.data.vacantes.unshift(payload); }
+        else { const i = state.data.vacantes.findIndex(x => x.ID === payload.ID); state.data.vacantes[i] = { ...state.data.vacantes[i], ...payload }; }
+        closeModal('modalVacante'); renderAll(); return toast('Vacante guardada (Demo).');
+      }
+      try {
+        setLoading(true, 'Publicando vacante...');
+        const res = await apiCall('saveVacante', payload);
+        state.data = res.data; closeModal('modalVacante'); renderAll(); toast('Vacante guardada.');
+      } catch (err) { toast(err.message); } finally { setLoading(false); }
+    }
+
+    async function deleteVacante(id) {
+      if (!confirm('¿Seguro que querés eliminar esta vacante?')) return;
+      if (!isLiveMode()) {
+        state.data.vacantes = state.data.vacantes.filter(v => v.ID !== id);
+        renderAll(); return toast('Vacante eliminada (Demo).');
+      }
+      try {
+        setLoading(true, 'Eliminando vacante...');
+        const res = await apiCall('deleteVacante', { id });
+        state.data = res.data; renderAll(); toast('Vacante eliminada.');
+      } catch (err) { toast(err.message); } finally { setLoading(false); }
+    }
+
+    async function updateEstadoPostulacion(id, estado) {
+      if (!isLiveMode()) {
+        const ps = state.data.postulaciones.find(x => x.ID === id);
+        if (ps) ps.Estado = estado;
+        return toast('Etapa actualizada a ' + estado + ' (Demo).');
+      }
+      try {
+        setLoading(true, 'Actualizando estado...');
+        const res = await apiCall('updateEstadoPostulacion', { id, estado });
+        state.data = res.data; renderAll(); toast('Estado actualizado.');
+      } catch (err) { toast(err.message); } finally { setLoading(false); }
+    }
+
+    function contratarDesdePostulacion(pstId) {
+      const ps = state.data.postulaciones.find(x => x.ID === pstId);
+      if (!ps) return;
+      openContratoModal();
+      document.getElementById('ctr_PostulanteID').value = ps.PostulanteID;
+      document.getElementById('ctr_VacanteID').value = ps.VacanteID || '';
+      document.getElementById('ctr_Puesto').value = ps.VacanteTitulo || '';
+      updateEstadoPostulacion(pstId, 'Contratado');
+    }
+
+    function contratarCandidatoDirecto(posId) {
+      const p = state.data.candidatos.find(x => x.ID === posId);
+      openContratoModal();
+      document.getElementById('ctr_PostulanteID').value = posId;
+      if (p) {
+        document.getElementById('ctr_Puesto').value = p.PuestoOficio || '';
+        document.getElementById('ctr_RosterTurno').value = p.DisponibilidadRoster || '14x14';
+      }
+    }
+
+    function openContratoModal(id) {
+      populateSelects(); document.getElementById('formContrato').reset();
+      document.getElementById('ctr_ID').value = ''; document.getElementById('ctr_FechaInicio').value = todayISO();
+      if (id) {
+        const c = (state.data.contratos || []).find(x => x.ID === id);
+        if (c) ['ID','PostulanteID','VacanteID','Puesto','TipoContrato','RosterTurno','SalarioRef','FechaInicio','Estado','Notas']
+          .forEach(k => { const el = document.getElementById('ctr_' + k); if (el) el.value = c[k] ?? ''; });
+      }
+      openModal('modalContrato');
+    }
+
+    async function submitContrato(e) {
+      e.preventDefault();
+      const payload = {};
+      ['ID','PostulanteID','VacanteID','Puesto','TipoContrato','RosterTurno','SalarioRef','FechaInicio','Estado','Notas']
+        .forEach(k => payload[k] = document.getElementById('ctr_' + k).value);
+      if (!isLiveMode()) {
+        const cand = state.data.candidatos.find(c => c.ID === payload.PostulanteID);
+        payload.PostulanteNombre = cand ? cand.NombreCompleto : '';
+        payload.EmpresaID = state.data.empresa.ID;
+        payload.EmpresaNombre = state.data.empresa.RazonSocial;
+        if (!payload.ID) { payload.ID = 'CTR-' + Date.now(); payload.MesActualSeguimiento = 1; payload.ProximaEvaluacion = 'En 30 días'; payload.RiesgoIA = 'Sin evaluar'; state.data.contratos.unshift(payload); }
+        else { const i = state.data.contratos.findIndex(x => x.ID === payload.ID); state.data.contratos[i] = { ...state.data.contratos[i], ...payload }; }
+        if (cand && (payload.Estado === 'Activo' || payload.Estado === 'Período Prueba')) cand.Estado = 'Contratado';
+        closeModal('modalContrato'); renderAll(); return toast('Contratación registrada (Demo).');
+      }
+      try {
+        setLoading(true, 'Registrando contratación...');
+        const res = await apiCall('saveContrato', payload);
+        state.data = res.data; closeModal('modalContrato'); renderAll(); toast('Contratación guardada.');
+      } catch (err) { toast(err.message); } finally { setLoading(false); }
+    }
+
+    function openEvalModal(contratoId) {
+      if (!(state.data.contratos || []).length) return toast('Primero necesitás registrar al menos un contratado.');
+      populateSelects(); document.getElementById('formEval').reset();
+      document.getElementById('ev_Periodo').value = todayISO().slice(0, 7);
+      if (contratoId) {
+        document.getElementById('ev_ContratoID').value = contratoId;
+        const c = state.data.contratos.find(x => x.ID === contratoId);
+        if (c) document.getElementById('ev_MesNumero').value = Number(c.MesActualSeguimiento || 1);
+      }
+      openModal('modalEval');
+    }
+
+    async function submitEvaluacion(e) {
+      e.preventDefault();
+      const payload = {
+        TipoEvaluador: 'EMPRESA_A_CONTRATADO',
+        ContratoID: document.getElementById('ev_ContratoID').value,
+        MesNumero: Number(document.getElementById('ev_MesNumero').value),
+        Periodo: document.getElementById('ev_Periodo').value,
+        Puntaje1: Number(document.getElementById('ev_P1').value),
+        Puntaje2: Number(document.getElementById('ev_P2').value),
+        Puntaje3: Number(document.getElementById('ev_P3').value),
+        Puntaje4: Number(document.getElementById('ev_P4').value),
+        Recomendacion: document.getElementById('ev_Recomendacion').value,
+        Comentarios: document.getElementById('ev_Comentarios').value
+      };
+      if (!isLiveMode()) {
+        const c = state.data.contratos.find(x => x.ID === payload.ContratoID);
+        payload.ID = 'EVA-' + Date.now();
+        payload.PostulanteNombre = c.PostulanteNombre; payload.EmpresaNombre = c.EmpresaNombre;
+        payload.PuntajeGeneral = Number(((payload.Puntaje1 + payload.Puntaje2 + payload.Puntaje3 + payload.Puntaje4) / 4).toFixed(2));
+        state.data.evaluaciones.unshift(payload);
+        closeModal('modalEval'); renderAll(); return toast('Evaluación mensual registrada (Demo).');
+      }
+      try {
+        setLoading(true, 'Enviando evaluación mensual...');
+        const res = await apiCall('saveEvaluacion', payload);
+        state.data = res.data; closeModal('modalEval'); renderAll(); toast('Evaluación registrada.');
+      } catch (err) { toast(err.message); } finally { setLoading(false); }
+    }
+
+    async function submitPerfilEmpresa(e) {
+      e.preventDefault();
+      const payload = {};
+      ['RazonSocial','CUIT','Sector','Ubicacion','ContactoNombre','ContactoTel','ContactoEmail']
+        .forEach(k => payload[k] = document.getElementById('pe_' + k).value.trim());
+      if (!isLiveMode()) {
+        state.data.empresa = { ...state.data.empresa, ...payload };
+        renderAll(); return toast('Perfil corporativo actualizado (Demo).');
+      }
+      try {
+        setLoading(true, 'Actualizando datos de empresa...');
+        const res = await apiCall('saveEmpresa', payload);
+        state.data = res.data; renderAll(); toast('Perfil corporativo guardado.');
+      } catch (err) { toast(err.message); } finally { setLoading(false); }
+    }
+
+    /* ==================== IA CORPORATIVA ==================== */
+    function matchFromVacante(vacId) {
+      switchTab('ia');
+      document.getElementById('aiVacanteSelect').value = vacId;
+      runAiMatch();
+    }
+
+    async function runAiMatch() {
+      const vacanteId = document.getElementById('aiVacanteSelect').value;
+      const requerimiento = document.getElementById('aiMatchInput').value.trim();
+      const box = document.getElementById('aiMatchResult');
+      if (!vacanteId && !requerimiento) return toast('Elegí una vacante o escribí los requisitos.');
+      box.style.display = 'block';
+      if (!isLiveMode()) {
+        const disp = (state.data.candidatos || []).filter(c => c.Estado === 'Disponible');
+        box.textContent = '🤖 [Simulación Demo IA]\n\nTOP CANDIDATOS PARA TU EMPRESA:\n' +
+          disp.map((p, i) => `${i + 1}) ${p.NombreCompleto} (${95 - i * 6}% compatibilidad)\n   • ${p.PuestoOficio} (${p.ExperienciaAnios} años) · Roster ${p.DisponibilidadRoster}\n   • Certificaciones: ${p.Certificaciones}`).join('\n\n');
+        return;
+      }
+      try {
+        setLoading(true, 'Gemini buscando los mejores perfiles...');
+        const res = await apiCall('aiMatchVacante', { vacanteId, requerimiento });
+        box.textContent = res.analysis;
+      } catch (err) { box.textContent = 'Error IA: ' + err.message; } finally { setLoading(false); }
+    }
+
+    async function runAiPerfil(postulanteId) {
+      const p = (state.data.candidatos || []).find(x => x.ID === postulanteId);
+      document.getElementById('modalAiTitle').textContent = 'Resumen Ejecutivo IA · ' + (p ? p.NombreCompleto : '');
+      const out = document.getElementById('modalAiOutput');
+      if (!isLiveMode()) {
+        out.textContent = `🤖 [Demo IA]\n\nRESUMEN EJECUTIVO:\n${p.NombreCompleto} (${p.Localidad}) cuenta con ${p.ExperienciaAnios} años como ${p.PuestoOficio}. Disponibilidad ${p.DisponibilidadRoster}, licencia ${p.LicenciaConducir}.\n\nVERIFICAR ANTES DE PREOCUPACIONAL:\n• Vigencia de certificaciones (${p.Certificaciones || 'N/A'}).`;
+        return openModal('modalAiResult');
+      }
+      try {
+        setLoading(true, 'Analizando perfil con Gemini...');
+        const res = await apiCall('aiEvaluarPerfil', { postulanteId });
+        out.textContent = res.analysis; openModal('modalAiResult');
+      } catch (err) { toast(err.message); } finally { setLoading(false); }
+    }
+
+    async function runAiRetention() {
+      const contratoId = document.getElementById('aiContratoRetSelect').value;
+      const box = document.getElementById('aiRetentionResult');
+      if (!contratoId) return toast('No hay contratos activos.');
+      box.style.display = 'block';
+      if (!isLiveMode()) {
+        const c = state.data.contratos.find(x => x.ID === contratoId);
+        box.textContent = `RIESGO: ${(c.RiesgoIA || 'BAJO').toUpperCase()}\n\n[Demo IA]\nContrato: ${c.PostulanteNombre} (${c.Puesto}).\nRecomendación: Mantener feedback mensual claro y validar provisión oportuna de EPP.`;
+        return;
+      }
+      try {
+        setLoading(true, 'Evaluando riesgo de rotación...');
+        const res = await apiCall('aiDiagnosticoRetencion', { contratoId });
+        state.data = res.data; renderAll(); box.textContent = res.analysis;
+      } catch (err) { box.textContent = 'Error IA: ' + err.message; } finally { setLoading(false); }
+    }
+
+    async function runAiPruebaMensual(directId) {
+      const contratoId = directId || document.getElementById('aiContratoTestSelect').value;
+      if (!contratoId) return toast('Seleccioná un contrato.');
+      const show = (txt) => {
+        if (directId) {
+          document.getElementById('modalAiTitle').textContent = 'Guía de Evaluación Mensual IA';
+          document.getElementById('modalAiOutput').textContent = txt;
+          openModal('modalAiResult');
+        } else {
+          const box = document.getElementById('aiTestResult');
+          box.style.display = 'block'; box.textContent = txt;
+        }
+      };
+      if (!isLiveMode()) {
+        const c = state.data.contratos.find(x => x.ID === contratoId);
+        return show(`🤖 [Demo IA · Guía Mes ${c.MesActualSeguimiento || 1} — ${c.Puesto}]\n\nPREGUNTAS CLAVE PARA SUPERVISOR:\n1. ¿Cumple estrictamente el uso de EPP y procedimientos HSE?\n2. ¿Mantiene puntualidad y relevos ordenados en turno ${c.RosterTurno}?\n3. ¿Su rendimiento técnico coincide con las metas del sector?\n4. ¿Reporta desvíos o incidentes en tiempo y forma?\n5. ¿Se encuentra listo para continuar/efectivizar?`);
+      }
+      try {
+        setLoading(true, 'Generando guía de evaluación con IA...');
+        const res = await apiCall('aiGenerarPruebaMensual', { contratoId });
+        show(res.analysis);
+      } catch (err) { toast(err.message); } finally { setLoading(false); }
+    }
+
+    function copyAiModal() {
+      navigator.clipboard.writeText(document.getElementById('modalAiOutput').textContent);
+      toast('Texto copiado.');
+    }
+  </script>
+</body>
+</html>
